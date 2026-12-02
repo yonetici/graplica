@@ -7,6 +7,7 @@ Input (stdin): Antigravity PreToolUse JSON payload.
 Output (stdout): {"decision": "allow" | "deny", "reason": "..."}
 """
 
+import datetime
 import importlib.util
 import json
 import os
@@ -48,6 +49,25 @@ def load_sweep():
     return mod
 
 
+def _write_audit(cwd, cmd, decision, reason):
+    if not cwd or decision == "allow":
+        return
+    log_dir = os.path.join(cwd, "graplica")
+    if not os.path.isdir(log_dir):
+        return
+    entry = {
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "decision": decision,
+        "command": (cmd or "")[:120],
+        "reason": reason,
+    }
+    try:
+        with open(os.path.join(log_dir, "audit.log"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry) + "\n")
+    except OSError:
+        pass
+
+
 def evaluate(payload):
     tool_call = payload.get("toolCall") or {}
     args = tool_call.get("args") or {}
@@ -85,23 +105,21 @@ def evaluate(payload):
     try:
         hits = sweep_mod.sweep(cwd, avoid=avoid, domains=domains, colors=colors, max_seconds=15.0)
     except sweep_mod.SweepTimeout:
-        return {
-            "decision": "ask",
-            "reason": (
-                "Graplica pre-deploy guard timed out scanning a large repository (15s budget). "
-                "Run graplica sweep manually before confirming deploy."
-            ),
-        }
+        reason = (
+            "Graplica pre-deploy guard timed out scanning a large repository (15s budget). "
+            "Run graplica sweep manually before confirming deploy."
+        )
+        _write_audit(cwd, cmd, "ask", reason)
+        return {"decision": "ask", "reason": reason}
     if hits:
         sample = ", ".join("%s (%s)" % (h["file"], h["kind"]) for h in hits[:3])
-        return {
-            "decision": "deny",
-            "reason": (
-                "Graplica pre-deploy guard blocked deploy: %d leftover reference(s) "
-                "to the target product found (%s). Run graplica sweep and clean all hits first."
-                % (len(hits), sample)
-            ),
-        }
+        reason = (
+            "Graplica pre-deploy guard blocked deploy: %d leftover reference(s) "
+            "to the target product found (%s). Run graplica sweep and clean all hits first."
+            % (len(hits), sample)
+        )
+        _write_audit(cwd, cmd, "deny", reason)
+        return {"decision": "deny", "reason": reason}
     return {"decision": "allow"}
 
 

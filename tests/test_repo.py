@@ -19,7 +19,7 @@ HIJACK_PHRASES = ('"add login"', '"deploy it"', '"find bugs"', '"landing page"')
 
 def frontmatter(path):
     with open(path, encoding="utf-8") as fh:
-        text = fh.read()
+        text = fh.read().replace("\r\n", "\n")
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     return (m.group(1) if m else ""), text
 

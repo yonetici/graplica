@@ -2,7 +2,7 @@
   "name": "graplica",
   "displayName": "Graplica",
   "description": "Clean-room competitive product teardown and MVP builder for Antigravity: map public flows, fix user pain points from real reviews, rebrand safely with a pre-deploy guard hook, and ship.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "logo": "assets/logo.svg",
   "homepage": "https://github.com/yonetici/graplica",
   "repository": "https://github.com/yonetici/graplica",

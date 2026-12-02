@@ -151,16 +151,25 @@ def snippet(text, pattern, limit=220):
 
 
 NEGATION_WORDS = {
+    # English
     "not", "never", "isn't", "aren't", "wasn't", "weren't",
     "doesn't", "don't", "didn't", "without", "hardly", "zero",
+    # Turkish, Spanish, German, French common negations
+    "degil", "yok", "hic", "nunca", "ningun", "nicht", "kein", "keine", "jamais", "aucun",
 }
 
 
 def _has_non_negated_match(text, pattern):
     for m in pattern.finditer(text):
         prefix = text[max(0, m.start() - 36):m.start()].lower()
+        # Normalize basic Latin/Turkish diacritics for negation lookup
+        prefix_norm = (
+            prefix.replace("\u011f", "g").replace("\u00e7", "c")
+            .replace("\u0131", "i").replace("\u00f6", "o")
+            .replace("\u00fc", "u").replace("\u015f", "s")
+        )
         # Reset negation scope at sentence or clause boundaries
-        clause = re.split(r"[.!?;,]", prefix)[-1]
+        clause = re.split(r"[.!?;,]", prefix_norm)[-1]
         words = re.findall(r"[a-z']+", clause)[-3:]
         if "no" in words and "longer" in words:
             continue

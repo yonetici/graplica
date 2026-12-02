@@ -2,6 +2,20 @@
 
 All notable changes to the **Graplica** Antigravity plugin are documented in this file.
 
+## [1.5.0] - 2026-12-02
+
+### CI, Cross-Platform & Release Automation
+- Added `.gitattributes` (`eol=lf`) and CRLF-safe frontmatter parsing in `scripts/eval_triggers.py` and `tests/test_repo.py` plus trailing punctuation stripping in `tokenize()`.
+- Upgraded `.github/workflows/ci.yml` to `permissions: contents: read`, Python `3.10–3.13` across Ubuntu/macOS/Windows, and bytecode `compileall` verification.
+- Added `.github/workflows/release.yml` to automatically build and attach clean `.zip` and `.tar.gz` Antigravity plugin archives to GitHub Releases on `v*` tags.
+
+### Native MCP Server, Schemas, Security & Showcase
+- Added zero-dependency stdio MCP server `scripts/graplica_mcp.py` + `mcp_config.json` exposing `graplica_state_status`, `graplica_parity`, `graplica_contrast`, `graplica_sweep`, and `graplica_listing` directly as typed MCP tools.
+- Added `schemas/state.schema.json` and `schemas/brand.schema.json` (JSON Schema Draft 2020-12).
+- Added AST-based static security audit (`tests/test_security_mcp.py`) verifying zero dangerous calls (`eval`, `exec`, `shell=True`, `pickle.loads`, `yaml.load`), plus JSONL audit logging (`graplica/audit.log`) in `hooks/pre_deploy_guard.py`.
+- Added multilingual negation words (Turkish, Spanish, German, French) to `reviews.py`, dependency license check to `graplica-deploy`, `.github/ISSUE_TEMPLATE/bug_report.md`, and complete `examples/scheduling-app/` showcase.
+- Expanded `evals/trigger_cases.json` from 17 to 34 positive and anti-hijacking routing cases (100% honest accuracy).
+
 ## [1.4.0] - 2026-12-02
 
 ### Compliance, DevOps & Governance

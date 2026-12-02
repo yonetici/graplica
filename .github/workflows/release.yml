@@ -1,0 +1,41 @@
+name: Release Graplica Plugin
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify tests and evals before releasing
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/eval_triggers.py
+
+      - name: Package clean Antigravity plugin archives
+        run: |
+          python scripts/graplica.py package --out ./graplica --overwrite
+          zip -r "graplica-${GITHUB_REF_NAME}.zip" graplica
+          tar -czf "graplica-${GITHUB_REF_NAME}.tar.gz" graplica
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "graplica-${GITHUB_REF_NAME}.zip" \
+            "graplica-${GITHUB_REF_NAME}.tar.gz" \
+            --title "Graplica ${GITHUB_REF_NAME}" \
+            --generate-notes

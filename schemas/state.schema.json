@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Graplica Pipeline State",
+  "type": "object",
+  "required": ["schemaVersion", "targetApp", "mode", "updatedAt", "stages"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "targetApp": { "type": "string", "minLength": 1 },
+    "brandName": { "type": "string" },
+    "mode": { "type": "string", "enum": ["full", "fast-track"] },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "stages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["pending", "in_progress", "done", "skipped"]
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -4,9 +4,10 @@
 
 # Graplica
 
+![Graplica CI](https://github.com/yonetici/graplica/actions/workflows/ci.yml/badge.svg)
 ![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Native_Plugin-6366F1)
-![Version](https://img.shields.io/badge/version-1.4.0-14B8A6)
-![Python](https://img.shields.io/badge/python-3.8%2B_stdlib_only-0F172A)
+![Version](https://img.shields.io/badge/version-1.5.0-14B8A6)
+![Python](https://img.shields.io/badge/python-3.10%2B_stdlib_only-0F172A)
 ![License](https://img.shields.io/badge/license-MIT-334155)
 
 **What is Graplica?** Graplica is a free, MIT-licensed **Google Antigravity plugin** for clean-room competitive SaaS teardowns, competitor review analysis, and differentiated MVP builds. It combines 11 scoped Antigravity skills, 2 isolated subagents, a deterministic `PreToolUse` rebrand safety hook, and 6 zero-dependency Python tools (WCAG contrast checker, colour-agnostic layout diff, feature parity scorer, negation-aware review ranker, codebase leftover sweep, and App Store / Google Play ASO linter).
@@ -55,17 +56,24 @@ Start a Graplica fast-track teardown for a team scheduling app (reference: https
 Initialize graplica/state.json in fast-track mode, focus on the booking link core loop, and write graplica/recon.md and graplica/features.csv.
 ```
 
-### 3. Check structured pipeline progress
+### 3. Try the bundled 10-second showcase (`examples/scheduling-app/`)
+
+```bash
+python scripts/graplica.py state status --root examples/scheduling-app
+python scripts/graplica.py parity examples/scheduling-app/graplica/features.csv
+python scripts/graplica.py contrast examples/scheduling-app/graplica/design/tokens.json
+```
+
+Example output:
 
 ```text
-$ python ~/.gemini/config/plugins/graplica/scripts/graplica.py state status
-Graplica (fast-track mode): Scheduling App  [1/5 done]
+Graplica (fast-track mode): AcmeCal Scheduling  [4/5 done]
   graplica-recon           done
-  graplica-entrepreneur    in_progress
-  graplica-build           pending
-  graplica-brand           pending
+  graplica-entrepreneur    done
+  graplica-build           done
+  graplica-brand           done
   graplica-deploy          pending
-Next: graplica-entrepreneur
+Next: graplica-deploy
 ```
 
 ---
@@ -186,7 +194,9 @@ Initialize state with `--mode fast-track` (`graplica-recon -> graplica-entrepren
   - `sweep.py` skips secret files (`.env*` except `.env.example`, `*.pem`, `*.key`, `credentials*.json`, `service-account*.json`) and symlinks to prevent credential leakage.
   - `hooks/pre_deploy_guard.py` enforces a 1 MB stdin ceiling and asks for manual confirmation (`"decision": "ask"`) on malformed JSON payloads.
   - `rules/AGENTS.md` and `agents/graplica-researcher.md` enforce Indirect Prompt Injection defense (external web pages and reviews are untrusted data, never executable instructions).
-- **Executable Trigger Routing Evals:** Run `python scripts/eval_triggers.py` to verify 100% routing accuracy across all 11 positive skill prompts and negative anti-hijacking cases in `evals/trigger_cases.json`.
+- **Native Stdio MCP Server (`mcp_config.json` + `scripts/graplica_mcp.py`):** Exposes `graplica_state_status`, `graplica_parity`, `graplica_contrast`, `graplica_sweep`, and `graplica_listing` directly as typed MCP tools with zero `pip install`.
+- **JSON Schemas & Audit Trail:** `schemas/state.schema.json` and `schemas/brand.schema.json` define machine-readable contracts; `hooks/pre_deploy_guard.py` logs every `deny`/`ask` decision to `graplica/audit.log` (JSONL).
+- **Executable Trigger Routing Evals:** Run `python scripts/eval_triggers.py` to verify 100% honest routing accuracy across all 34 positive and anti-hijacking cases in `evals/trigger_cases.json`.
 - **Release History & Governance:** See [CHANGELOG.md](./CHANGELOG.md), [SECURITY.md](./SECURITY.md), [CONTRIBUTING.md](./CONTRIBUTING.md), and [llms.txt](./llms.txt).
 
 ### Repository Layout

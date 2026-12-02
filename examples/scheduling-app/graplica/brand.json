@@ -1,0 +1,5 @@
+{
+  "avoid": ["AcmeCal", "AcmeCal Inc"],
+  "domains": ["acmecall.example"],
+  "colors": ["#006bff"]
+}

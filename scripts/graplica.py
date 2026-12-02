@@ -77,12 +77,14 @@ STAGE_ARTIFACTS = {
 PACKAGE_ITEMS = [
     "plugin.json",
     "hooks.json",
+    "mcp_config.json",
     "README.md",
     "LICENSE",
     "assets",
     "rules",
     "agents",
     "hooks",
+    "schemas",
     "scripts",
     "skills",
 ]

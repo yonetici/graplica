@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "graplica-tools": {
+      "command": "python",
+      "args": ["scripts/graplica_mcp.py"]
+    }
+  }
+}

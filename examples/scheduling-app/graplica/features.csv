@@ -1,0 +1,8 @@
+feature,area,priority,original,clone,notes
+Public booking link,booking,must,yes,yes,Works at 390px and 1440px
+Timezone auto-detect and confirm step,booking,must,yes,yes,Improved with explicit confirm banner
+Double-booking database constraint,booking,must,yes,yes,Postgres unique exclusion index
+Host weekly availability editor,host,must,yes,yes,
+SMS reminder before meeting,notifications,should,no,yes,Added from user review pain points
+Flat team pricing (no per-seat jump),billing,should,no,yes,Core positioning differentiator
+Partner app marketplace,ecosystem,could,yes,skip,Out of scope: partner network

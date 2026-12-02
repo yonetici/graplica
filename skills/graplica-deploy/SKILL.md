@@ -32,6 +32,7 @@ npx playwright test                                                             
 python <plugin_root>/scripts/graplica.py parity graplica/features.csv                    # must-haves done
 python <plugin_root>/scripts/graplica.py sweep . --config graplica/brand.json            # exit 0: clean
 python <plugin_root>/scripts/graplica.py listing graplica/launch/listing.json            # if shipping to stores
+npx license-checker --summary                                                            # check dependency licenses
 npm run build                                                                            # production build passes
 ```
 

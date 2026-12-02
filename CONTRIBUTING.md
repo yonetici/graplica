@@ -19,3 +19,4 @@ python scripts/graplica.py package --out ./tmp-dist --overwrite
 3. **Scoped skill triggers:** Any new or updated `SKILL.md` must include a clear `"Do not use ..."` negative boundary and pass `scripts/eval_triggers.py` at 100% accuracy without hardcoded router boosts.
 4. **Clean-room and privacy:** Never commit proprietary reference screenshots, target source code, or personal data (PII) from user reviews.
 5. **Update docs and changelog:** Reflect user-facing changes in `README.md` and `CHANGELOG.md`.
+6. **License agreement:** By submitting a pull request, you agree that your contributions will be licensed under the repository's MIT License.

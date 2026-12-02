@@ -38,7 +38,13 @@ GRAPLICA_CONTEXT_RE = re.compile(
 
 
 def tokenize(text):
-    return [w for w in re.findall(r"[a-z0-9][a-z0-9_./-]*", text.lower()) if w not in STOPWORDS and len(w) > 1]
+    raw = re.findall(r"[a-z0-9][a-z0-9_./-]*", text.lower())
+    out = []
+    for w in raw:
+        w = w.strip(".,;:/-")
+        if w and len(w) > 1 and w not in STOPWORDS:
+            out.append(w)
+    return out
 
 
 def load_skill_descriptions(skills_dir=SKILLS_DIR):
@@ -48,7 +54,7 @@ def load_skill_descriptions(skills_dir=SKILLS_DIR):
         if not os.path.isfile(path):
             continue
         with open(path, encoding="utf-8") as fh:
-            text = fh.read()
+            text = fh.read().replace("\r\n", "\n")
         m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
         if not m:
             continue
