@@ -1,0 +1,17 @@
+{
+  "name": "graplica",
+  "displayName": "Graplica",
+  "description": "Clean-room competitive product teardown and MVP builder for Antigravity: map public flows, fix user pain points from real reviews, rebrand safely with a pre-deploy guard hook, and ship.",
+  "version": "1.4.0",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/yonetici/graplica",
+  "repository": "https://github.com/yonetici/graplica",
+  "author": {
+    "name": "Graplica (adapted from Replica by Jake Schincariol)"
+  },
+  "suggestedPrompts": [
+    "Start a Graplica fast-track teardown for this app and initialize graplica/state.json",
+    "Run graplica-entrepreneur on public reviews of this product to build a fix plan",
+    "Run Graplica parity check and rebrand sweep before deploying to Firebase or Cloud Run"
+  ]
+}

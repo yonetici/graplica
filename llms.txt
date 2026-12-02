@@ -1,0 +1,21 @@
+# Graplica
+
+> Graplica is a free, MIT-licensed Google Antigravity native plugin for clean-room competitive SaaS teardowns, competitor review analysis, and differentiated MVP builds.
+
+## Key Facts
+
+- Platform: Google Antigravity (native `plugin.json`, `hooks.json`, `rules/AGENTS.md`, `agents/`, `skills/`)
+- Runtime dependencies: Python 3.8+ standard library only (zero `pip install`, no API keys)
+- Workflows: Fast-Track MVP (5 stages) and Full Production Pipeline (11 stages)
+- Default stacks: Google Cloud / Firebase (Firebase Auth, Cloud SQL / Data Connect, Firestore, Firebase App Hosting, Cloud Run, Flutter, Gemini API) and standard web stacks (Next.js, Postgres, Vercel, Supabase)
+- Safety controls: Deterministic PreToolUse deploy guard hook, PNG decompression bomb cap, `.env`/secret file skip, Indirect Prompt Injection defense, automatic `graplica/.gitignore` for reference screenshots
+
+## Core Files
+
+- `README.md`: Overview, 60-second Quickstart, Comparison Table, FAQ, Troubleshooting
+- `plugin.json`: Antigravity plugin manifest
+- `hooks.json`: Cross-platform PreToolUse rebrand deploy guard
+- `scripts/graplica.py`: Unified CWD-safe CLI, smart artifact gate, and safe packager
+- `scripts/eval_triggers.py`: Executable deterministic trigger routing eval runner
+- `SECURITY.md`: Security controls and vulnerability disclosure policy
+- `CHANGELOG.md`: Version history

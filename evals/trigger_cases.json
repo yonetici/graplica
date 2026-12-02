@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "description": "Positive and negative (anti-hijacking) prompt routing benchmark for the 11 Graplica skills.",
+  "cases": [
+    {
+      "id": "pos-recon",
+      "prompt": "Start a Graplica recon teardown of Cal.com from its public docs and pricing page.",
+      "expectedSkill": "graplica-recon",
+      "category": "positive"
+    },
+    {
+      "id": "pos-architect",
+      "prompt": "We finished graplica/recon.md; plan the Firebase and Cloud Run architecture and SQL schema.",
+      "expectedSkill": "graplica-architect",
+      "category": "positive"
+    },
+    {
+      "id": "pos-design",
+      "prompt": "Generate semantic design tokens and WCAG AA contrast checks from graplica/screens/ for our Graplica rebuild.",
+      "expectedSkill": "graplica-design",
+      "category": "positive"
+    },
+    {
+      "id": "pos-build",
+      "prompt": "Implement screen S07 from graplica/recon.md and update graplica/features.csv.",
+      "expectedSkill": "graplica-build",
+      "category": "positive"
+    },
+    {
+      "id": "pos-backend",
+      "prompt": "Wire up Firebase Auth and Stripe webhooks from graplica/architecture.md for our Graplica project.",
+      "expectedSkill": "graplica-backend",
+      "category": "positive"
+    },
+    {
+      "id": "pos-test",
+      "prompt": "Run graplica-test against our local build using the flows in graplica/recon.md and log bugs in graplica/bugs.md.",
+      "expectedSkill": "graplica-test",
+      "category": "positive"
+    },
+    {
+      "id": "pos-diff",
+      "prompt": "Score feature parity from graplica/features.csv and run layout diff on graplica/clone-screens/.",
+      "expectedSkill": "graplica-diff",
+      "category": "positive"
+    },
+    {
+      "id": "pos-entrepreneur",
+      "prompt": "Run graplica-entrepreneur on public App Store and Reddit reviews of Notion to build a fix plan and positioning angle.",
+      "expectedSkill": "graplica-entrepreneur",
+      "category": "positive"
+    },
+    {
+      "id": "pos-brand",
+      "prompt": "Rebrand our Graplica build, generate graplica/brand.json, and sweep the codebase for leftovers.",
+      "expectedSkill": "graplica-brand",
+      "category": "positive"
+    },
+    {
+      "id": "pos-launch",
+      "prompt": "Write the Graplica landing page from graplica/fixes.md and lint graplica/launch/listing.json.",
+      "expectedSkill": "graplica-launch",
+      "category": "positive"
+    },
+    {
+      "id": "pos-deploy",
+      "prompt": "Run the Graplica preflight gate and prepare Firebase App Hosting production deployment.",
+      "expectedSkill": "graplica-deploy",
+      "category": "positive"
+    },
+    {
+      "id": "neg-general-auth",
+      "prompt": "Add OAuth login to my existing Express API.",
+      "expectedSkill": null,
+      "category": "negative-anti-hijack"
+    },
+    {
+      "id": "neg-general-deploy",
+      "prompt": "Deploy my personal portfolio site to Vercel.",
+      "expectedSkill": null,
+      "category": "negative-anti-hijack"
+    },
+    {
+      "id": "neg-general-bugs",
+      "prompt": "Find why my unit test in src/utils.test.ts is failing.",
+      "expectedSkill": null,
+      "category": "negative-anti-hijack"
+    },
+    {
+      "id": "neg-general-css",
+      "prompt": "Fix the button padding and dark mode border color in Header.tsx.",
+      "expectedSkill": null,
+      "category": "negative-anti-hijack"
+    },
+    {
+      "id": "neg-general-git-diff",
+      "prompt": "Show me the git diff between main and my feature branch.",
+      "expectedSkill": null,
+      "category": "negative-anti-hijack"
+    },
+    {
+      "id": "neg-general-code-review",
+      "prompt": "Review this pull request for SQL injection and performance issues.",
+      "expectedSkill": null,
+      "category": "negative-anti-hijack"
+    }
+  ]
+}
