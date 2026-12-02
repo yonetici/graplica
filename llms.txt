@@ -2,20 +2,30 @@
 
 > Graplica is a free, MIT-licensed Google Antigravity native plugin for clean-room competitive SaaS teardowns, competitor review analysis, and differentiated MVP builds.
 
+## Repository & Releases
+
+- Repository: https://github.com/yonetici/graplica
+- Latest Release: https://github.com/yonetici/graplica/releases/latest
+- CI Status: https://github.com/yonetici/graplica/actions/workflows/ci.yml
+
 ## Key Facts
 
-- Platform: Google Antigravity (native `plugin.json`, `hooks.json`, `rules/AGENTS.md`, `agents/`, `skills/`)
-- Runtime dependencies: Python 3.8+ standard library only (zero `pip install`, no API keys)
+- Platform: Google Antigravity (native `plugin.json`, `mcp_config.json`, `hooks.json`, `rules/AGENTS.md`, `agents/`, `skills/`)
+- Runtime dependencies: Python 3.10+ standard library only (zero `pip install`, no API keys)
+- MCP Tools (`scripts/graplica_mcp.py`): `graplica_state_status`, `graplica_parity`, `graplica_contrast`, `graplica_sweep`, `graplica_listing`
 - Workflows: Fast-Track MVP (5 stages) and Full Production Pipeline (11 stages)
 - Default stacks: Google Cloud / Firebase (Firebase Auth, Cloud SQL / Data Connect, Firestore, Firebase App Hosting, Cloud Run, Flutter, Gemini API) and standard web stacks (Next.js, Postgres, Vercel, Supabase)
-- Safety controls: Deterministic PreToolUse deploy guard hook, PNG decompression bomb cap, `.env`/secret file skip, Indirect Prompt Injection defense, automatic `graplica/.gitignore` for reference screenshots
+- Safety controls: Deterministic PreToolUse deploy guard hook with JSONL audit log, PNG decompression bomb cap, `.env`/secret file skip, Indirect Prompt Injection defense, automatic `graplica/.gitignore` for reference screenshots
 
 ## Core Files
 
-- `README.md`: Overview, 60-second Quickstart, Comparison Table, FAQ, Troubleshooting
-- `plugin.json`: Antigravity plugin manifest
+- `README.md`: Overview, 60-second Quickstart, 10-second Showcase, Comparison Table, MCP Tools, FAQ, Troubleshooting
+- `plugin.json`: Antigravity plugin manifest (v1.5.0)
+- `mcp_config.json`: Zero-dependency stdio MCP server config
 - `hooks.json`: Cross-platform PreToolUse rebrand deploy guard
+- `examples/scheduling-app/`: End-to-end filled showcase artifacts
+- `schemas/`: JSON Schema Draft 2020-12 definitions (`state.schema.json`, `brand.schema.json`)
 - `scripts/graplica.py`: Unified CWD-safe CLI, smart artifact gate, and safe packager
-- `scripts/eval_triggers.py`: Executable deterministic trigger routing eval runner
+- `scripts/eval_triggers.py`: Executable deterministic 34-case trigger routing eval runner
 - `SECURITY.md`: Security controls and vulnerability disclosure policy
 - `CHANGELOG.md`: Version history
