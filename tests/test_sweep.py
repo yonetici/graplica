@@ -43,7 +43,9 @@ class Sweep(unittest.TestCase):
                            domains=["calendly.com"], colors=["#006bff"], **kw)
 
     def test_finds_names_paths_domains_and_colours(self):
+        put(self.root, "src/CalendlyAssets/note.txt", "Example")
         hits = self.run_sweep()
+        self.assertIn("src/CalendlyAssets/", {hit["file"] for hit in hits})
         kinds = {(h["kind"], os.path.basename(h["file"].rstrip("/"))) for h in hits}
         self.assertIn(("path", "CalendlyEmbed.tsx"), kinds)
         self.assertIn(("name", "copy.ts"), kinds)
@@ -57,13 +59,13 @@ class Sweep(unittest.TestCase):
         self.assertFalse(any(f.startswith("replica") for f in files))
         self.assertFalse(any("node_modules" in f for f in files))
         self.assertNotIn("package-lock.json", files)
-        self.assertNotIn(os.path.join("public", "logo.png"), files)
-        self.assertNotIn(os.path.join("src", "app", "page.tsx"), files)
+        self.assertNotIn("public/logo.png", files)
+        self.assertNotIn("src/app/page.tsx", files)
 
     def test_include_replica(self):
         files = {h["file"] for h in self.run_sweep(include_replica=True)}
-        self.assertIn(os.path.join("graplica", "recon.md"), files)
-        self.assertIn(os.path.join("replica", "recon.md"), files)
+        self.assertIn("graplica/recon.md", files)
+        self.assertIn("replica/recon.md", files)
 
     def test_short_hex_matches_long(self):
         put(self.root, "src/a.css", "a { color: #06f }\n")

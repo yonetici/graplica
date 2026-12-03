@@ -245,13 +245,13 @@ def sweep(root, avoid=(), domains=(), colors=(), include_replica=False, max_size
                              (include_replica or rel_dir != "." or d not in PLANNING_DIRS))
         dirnames[:] = [d for d in dirnames if not os.path.islink(os.path.join(dirpath, d))]
         coverage["directories_pruned"] += before - len(dirnames)
+        prefix = "" if rel_dir == "." else rel_dir.replace(os.sep, "/") + "/"
         for d in dirnames:
             check_time()
             for kind, label, rx in pats:
                 if kind == "name" and rx.search(d):
-                    emit({"file": os.path.normpath(os.path.join(rel_dir, d)) + "/",
+                    emit({"file": prefix + d + "/",
                                  "line": 0, "kind": "path", "match": label, "text": "folder name", "status": "blocking"})
-        prefix = "" if rel_dir == "." else rel_dir.replace(os.sep, "/") + "/"
         for fn in sorted(filenames):
             rel = prefix + fn
             if rel not in selected:
