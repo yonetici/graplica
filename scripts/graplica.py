@@ -18,7 +18,11 @@ Usage:
     python scripts/graplica.py package --out ~/.gemini/config/plugins/graplica
 """
 
+from contextlib import contextmanager
+from pathlib import Path
+import tempfile
 import argparse
+import csv
 import datetime
 import importlib.util
 import json
@@ -30,6 +34,7 @@ PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(PLUGIN_ROOT, "skills")
 
 TOOLS = {
+    "evidence": ("graplica-test", "evidence"),
     "contrast": ("graplica-design", "contrast"),
     "imgdiff": ("graplica-diff", "imgdiff"),
     "parity": ("graplica-diff", "parity"),
@@ -81,6 +86,7 @@ PACKAGE_ITEMS = [
     "README.md",
     "LICENSE",
     "assets",
+    "examples",
     "rules",
     "agents",
     "hooks",
@@ -117,10 +123,10 @@ def missing_artifacts(root, stage):
         try:
             with open(path, encoding="utf-8") as fh:
                 content = fh.read()
-        except OSError:
+        except (OSError, UnicodeError):
             problems.append("%s (unreadable)" % rel)
             continue
-        if len(content.strip()) < 20:
+        if not content.strip() or (rel.endswith(".md") and len(content.strip()) < 20):
             problems.append("%s (too short / empty)" % rel)
             continue
         if "{{" in content and "}}" in content:
@@ -128,67 +134,126 @@ def missing_artifacts(root, stage):
             continue
         if rel.endswith(".json"):
             try:
-                json.loads(content)
-            except ValueError:
-                problems.append("%s (invalid JSON)" % rel)
+                data = json.loads(content)
+                if rel.endswith("/brand.json"):
+                    load_tool("sweep").validate_config(data, require_targets=True)
+            except ValueError as exc:
+                problems.append("%s (%s)" % (rel, exc))
         elif rel.endswith(".csv"):
-            lines = [ln for ln in content.splitlines() if ln.strip()]
-            if len(lines) < 2:
-                problems.append("%s (CSV has no data rows)" % rel)
+            if rel.endswith("/features.csv"):
+                parity = load_tool("parity")
+                try:
+                    rows = parity.load(path)
+                except (parity.MatrixError, csv.Error, OSError, UnicodeError) as exc:
+                    problems.append(str(exc))
+                    continue
+            else:
+                reviews = load_tool("reviews")
+                try:
+                    rows, _, _ = reviews.load_reviews(path)
+                except (reviews.FeedbackError, csv.Error, OSError, UnicodeError) as exc:
+                    problems.append(str(exc))
+                    continue
+            if not rows:
+                problems.append("%s (CSV has no usable data rows)" % rel)
     return problems
 
 
+@contextmanager
+def state_writer(root):
+    directory = Path(state_path(root)).parent
+    directory.mkdir(parents=True, exist_ok=True)
+    # Keep a stable lock inode while state.json itself is replaced atomically.
+    with (directory / ".state.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield  # Closing the handle releases the lock, including on process exit.
+
+
+def write_state(path, data):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=os.path.dirname(path),
+                                     delete=False) as fh:
+        name = fh.name
+        try:
+            json.dump(data, fh, indent=2)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        except BaseException:
+            fh.close()
+            os.unlink(name)
+            raise
+    try:
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
 def init_state(root, target_app, mode="full", brand_name=""):
-    stages = FAST_TRACK_STAGES if mode == "fast-track" else FULL_STAGES
-    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    data = {
-        "schemaVersion": 1,
-        "targetApp": target_app,
-        "brandName": brand_name,
-        "mode": mode,
-        "updatedAt": now,
-        "stages": {s: "pending" for s in stages},
-    }
-    path = state_path(root)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=2)
-        fh.write("\n")
-    gitignore_path = os.path.join(os.path.dirname(path), ".gitignore")
-    if not os.path.exists(gitignore_path):
-        with open(gitignore_path, "w", encoding="utf-8") as fh:
-            fh.write("# Reference screenshots and diff images must never be committed\n")
-            fh.write("screens/\n")
-            fh.write("diffs/\n")
-    return data, path
+    with state_writer(root):
+        path = state_path(root)
+        if os.path.exists(path):
+            data, _ = read_state(root)
+            if data["targetApp"] != target_app or data["mode"] != mode or (
+                    brand_name and data.get("brandName") != brand_name):
+                raise ValueError("Existing project settings differ; existing progress was preserved.")
+        else:
+            stages = FAST_TRACK_STAGES if mode == "fast-track" else FULL_STAGES
+            data = {"schemaVersion": 1, "targetApp": target_app, "brandName": brand_name,
+                    "mode": mode, "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "stages": dict.fromkeys(stages, "pending")}
+            write_state(path, data)
+        ignore = Path(path).with_name(".gitignore")
+        existing = ignore.read_bytes() if ignore.exists() else b""
+        needed = [rule for rule in (b"screens/", b"diffs/", b".state.lock")
+                  if rule not in existing.splitlines()]
+        if needed:
+            with ignore.open("ab") as fh:
+                if existing and not existing.endswith(b"\n"):
+                    fh.write(b"\n")
+                fh.write(b"\n".join(needed) + b"\n")
+        return data, path
 
 
 def read_state(root="."):
     path = state_path(root)
     with open(path, encoding="utf-8") as fh:
-        return json.load(fh), path
+        data = json.load(fh)
+    if not isinstance(data, dict) or data.get("mode") not in ("full", "fast-track") or not data.get("targetApp"):
+        raise ValueError("Invalid project state in %s" % path)
+    stages = data.get("stages")
+    expected = FAST_TRACK_STAGES if data["mode"] == "fast-track" else FULL_STAGES
+    if not isinstance(stages, dict) or set(stages) != set(expected) or any(
+            not isinstance(status, str) or status not in VALID_STATUSES for status in stages.values()):
+        raise ValueError("Invalid stages for %s mode in %s" % (data["mode"], path))
+    return data, path
 
 
 def set_stage(root, stage, status, force=False):
     if status not in VALID_STATUSES:
         raise ValueError("Invalid status '%s'. Expected one of: %s"
                          % (status, ", ".join(sorted(VALID_STATUSES))))
-    data, path = read_state(root)
-    if stage not in data.get("stages", {}):
-        raise ValueError("Unknown stage '%s' for mode '%s'" % (stage, data.get("mode")))
-    if status == "done" and not force:
-        missing = missing_artifacts(root, stage)
-        if missing:
-            raise ValueError(
-                "Cannot mark '%s' done; missing required artifact(s): %s "
-                "(create them first or pass --force)" % (stage, ", ".join(missing))
-            )
-    data["stages"][stage] = status
-    data["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=2)
-        fh.write("\n")
-    return data
+    with state_writer(root):
+        data, path = read_state(root)
+        if stage not in data.get("stages", {}):
+            raise ValueError("Unknown stage '%s' for mode '%s'" % (stage, data.get("mode")))
+        if status == "done" and not force:
+            missing = missing_artifacts(root, stage)
+            if missing:
+                raise ValueError(
+                    "Cannot mark '%s' done; missing required artifact(s): %s "
+                    "(create them first or pass --force)" % (stage, ", ".join(missing))
+                )
+        data["stages"][stage] = status
+        data["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        write_state(path, data)
+        return data
 
 
 def next_stage(data):
@@ -218,24 +283,44 @@ def package_plugin(dest, overwrite=False):
     unsafe = _is_unsafe_delete_target(dest_abs)
     if unsafe:
         raise ValueError("Refusing to package into %s" % unsafe)
-    if os.path.exists(dest_abs):
-        if not overwrite:
-            raise ValueError(
-                "Destination already exists: %s (pass --overwrite to replace)" % dest_abs
-            )
-        shutil.rmtree(dest_abs)
-    os.makedirs(dest_abs, exist_ok=True)
-    ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "*.tmp")
+    target = Path(dest_abs)
+    parent = target.parent
+    source = Path(PLUGIN_ROOT).resolve()
+    resolved = target.resolve()
+    if target.is_symlink() or resolved == source or resolved in source.parents or any(
+            resolved.is_relative_to(source / item) for item in PACKAGE_ITEMS):
+        raise ValueError("Destination overlaps packaged sources or is a symlink")
+    if target.exists() and (not overwrite or not target.is_dir()):
+        raise ValueError("Destination already exists: %s" % target)
+    parent.mkdir(parents=True, exist_ok=True)
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "*.tmp", ".state.lock", "eval_triggers.py")
     copied = []
-    for item in PACKAGE_ITEMS:
-        src = os.path.join(PLUGIN_ROOT, item)
-        dst = os.path.join(dest_abs, item)
-        if os.path.isdir(src):
-            shutil.copytree(src, dst, ignore=ignore)
-            copied.append(item + "/")
-        elif os.path.isfile(src):
-            shutil.copy2(src, dst)
-            copied.append(item)
+    with tempfile.TemporaryDirectory(dir=parent) as tmp:
+        staged = Path(tmp) / "new"
+        staged.mkdir()
+        for item in PACKAGE_ITEMS:
+            src = source / item
+            if src.is_dir():
+                shutil.copytree(src, staged / item, ignore=ignore)
+                copied.append(item + "/")
+            else:
+                shutil.copy2(src, staged / item)
+                copied.append(item)
+        if target.exists():
+            # Keep the backup outside the staging directory so a failed restore
+            # cannot remove the last usable copy.
+            backup = Path(tempfile.mkdtemp(dir=parent, prefix=".graplica-backup-"))
+            previous = backup / "previous"
+            target.rename(previous)
+            try:
+                staged.rename(target)
+            except OSError:
+                previous.rename(target)
+                backup.rmdir()
+                raise
+            shutil.rmtree(backup)
+        else:
+            staged.rename(target)
     return dest_abs, copied
 
 
@@ -253,6 +338,10 @@ def cmd_state(argv):
     p_status.add_argument("--root", default=".")
     p_status.add_argument("--json", action="store_true")
 
+    verify = sub.add_parser("verify", help="Recheck artifacts for completed stages")
+    verify.add_argument("--root", default=".")
+    verify.add_argument("--json", action="store_true")
+
     p_set = sub.add_parser("set", help="Update a stage status")
     p_set.add_argument("stage")
     p_set.add_argument("status", choices=sorted(VALID_STATUSES))
@@ -262,15 +351,29 @@ def cmd_state(argv):
 
     args = ap.parse_args(argv)
     if args.action == "init":
-        data, path = init_state(args.root, args.app, args.mode, args.brand)
-        print("Initialized %s (%s mode, %d stages)." % (path, data["mode"], len(data["stages"])))
-        return 0
-    if args.action == "status":
         try:
-            data, _ = read_state(args.root)
-        except OSError as exc:
+            data, path = init_state(args.root, args.app, args.mode, args.brand)
+        except (OSError, ValueError) as exc:
             print("graplica state: %s" % exc, file=sys.stderr)
             return 2
+        print("Initialized %s (%s mode, %d stages)." % (path, data["mode"], len(data["stages"])))
+        return 0
+    if args.action in ("status", "verify"):
+        try:
+            data, _ = read_state(args.root)
+        except (OSError, ValueError) as exc:
+            print("graplica state: %s" % exc, file=sys.stderr)
+            return 2
+        if args.action == "verify":
+            checks = {stage: missing_artifacts(args.root, stage)
+                      for stage, status in data["stages"].items() if status == "done"}
+            if args.json:
+                print(json.dumps(checks, indent=2))
+            else:
+                print("Checked %d completed stages." % len(checks))
+                for stage, problems in checks.items():
+                    print("%s: %s" % (stage, ", ".join(problems) or "ok"))
+            return int(any(checks.values()))
         nxt = next_stage(data)
         if args.json:
             out = dict(data)
@@ -303,7 +406,7 @@ def cmd_package(argv):
     args = ap.parse_args(argv)
     try:
         dest, copied = package_plugin(args.out, overwrite=args.overwrite)
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         print("graplica package: %s" % exc, file=sys.stderr)
         return 2
     print("Packaged clean Antigravity plugin to %s (%d items)." % (dest, len(copied)))

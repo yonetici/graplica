@@ -38,7 +38,7 @@ GRAPLICA_CONTEXT_RE = re.compile(
 
 
 def tokenize(text):
-    raw = re.findall(r"[a-z0-9][a-z0-9_./-]*", text.lower())
+    raw = re.findall(r"[^\W_][\w./-]*", text.lower())
     out = []
     for w in raw:
         w = w.strip(".,;:/-")
@@ -120,7 +120,13 @@ def run_eval(cases_path=DEFAULT_CASES):
             "passed": ok,
         })
     total = len(results)
+    categories = {}
+    for result in results:
+        group = categories.setdefault(result["category"], {"passed": 0, "total": 0})
+        group["passed"] += int(result["passed"])
+        group["total"] += 1
     return {
+        "categories": categories,
         "total": total,
         "passed": passed,
         "failed": total - passed,
@@ -142,6 +148,8 @@ def main(argv=None):
             status = "PASS" if r["passed"] else "FAIL"
             print("%-4s %-22s expected=%-22s predicted=%-22s score=%.2f"
                   % (status, r["id"], str(r["expected"]), str(r["predicted"]), r["score"]))
+        for name, group in report["categories"].items():
+            print("%s: %d/%d" % (name, group["passed"], group["total"]))
         print("\nEval summary: %d/%d passed (%.1f%%)" % (report["passed"], report["total"], report["accuracy"]))
     return 0 if report["failed"] == 0 else 1
 

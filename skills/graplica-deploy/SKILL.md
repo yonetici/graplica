@@ -5,7 +5,8 @@ description: >-
   rebrand sweep, store listing lint, legal pages) and guides production launch
   on Firebase App Hosting, Cloud Run, Vercel, or mobile stores with explicit
   user approval. Use only during a Graplica pipeline after graplica-brand or
-  graplica-launch. Do not use for unrelated deployment requests.
+  graplica-launch.
+  Üretime geçiş kontrollerini ve yayın öncesi doğrulamayı yürütür. Do not use for unrelated deployment requests.
 ---
 
 # graplica-deploy
@@ -20,7 +21,7 @@ Reads everything in `graplica/`. Writes `graplica/deploy.md` (the checklist in
 - **The user buys and signs in.** Antigravity never buys a domain, enters a
   card, types a password or pastes a live key. The agent writes the exact DNS
   records, env var names and commands; the user does the account steps.
-- **Not until it is rebranded.** The sweep must be clean. No exceptions.
+- **Not until it is rebranded.** The sweep must return zero blocking findings. Review approved notices and remove unused approvals.
 
 ## Step 1: preflight
 
@@ -29,18 +30,18 @@ this `SKILL.md` file) and paste the results into `graplica/deploy.md`:
 
 ```bash
 npx playwright test                                                                      # graplica-test
-python <plugin_root>/scripts/graplica.py parity graplica/features.csv                    # must-haves done
+python <plugin_root>/scripts/graplica.py parity graplica/features.csv --qa graplica/qa.json   # scoped QA verdict
+npm run build                                                                            # production build passes
 python <plugin_root>/scripts/graplica.py sweep . --config graplica/brand.json            # exit 0: clean
 python <plugin_root>/scripts/graplica.py listing graplica/launch/listing.json            # if shipping to stores
 npx license-checker --summary                                                            # check dependency licenses
-npm run build                                                                            # production build passes
 ```
 
 Note: The plugin's `hooks.json` (`PreToolUse`) automatically runs
 `pre_deploy_guard.py` before production deploy commands (`firebase deploy`,
 `gcloud run deploy`, `vercel --prod`, `netlify deploy --prod`, `fly deploy`,
 `eas submit`, `wrangler deploy`) and blocks execution if `graplica/brand.json`
-still matches leftovers in the workspace.
+identifies unapproved matches or a required HTML/XML output cannot be scanned.
 
 Plus by hand: no open S1 or S2 bugs, privacy policy and terms pages live
 (listing every processor), cookie banner if you use non-essential cookies in

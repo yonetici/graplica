@@ -82,15 +82,16 @@ def lint(listing, avoid=None):
         found_store = True
         for field, limit in limits.items():
             value = data.get(field, "")
-            n = length(value)
-            if not value:
+            byte_limit = store == "app_store" and field == "keywords"
+            n = len(value.encode("utf-8")) if byte_limit else length(value)
+            if not value.strip():
                 level = "error" if field in ("name", "title", "description",
-                                             "full_description") else "warn"
+                                             "full_description", "keywords") else "warn"
                 add(level, store, field, "empty")
                 continue
             if n > limit:
-                add("error", store, field, "%d characters, limit is %d (%d over)"
-                    % (n, limit, n - limit))
+                add("error", store, field, "%d %s, limit is %d (%d over)"
+                    % (n, "bytes" if byte_limit else "characters", limit, n - limit))
             for name in avoid:
                 if re.search(r"(?<!\w)%s(?!\w)" % re.escape(name), value, re.I):
                     add("error", store, field,

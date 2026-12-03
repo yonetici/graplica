@@ -88,10 +88,9 @@ each difference as: flow, original does, clone does, fix or keep.
 `graplica/parity.md`: overall score, feature score, layout score per screen,
 missing features in build order, behaviour differences, and a verdict:
 
-- **not shippable**: any must-have missing, or any open S1 bug
-- **shippable**: all must-haves done, feature score 80+, no open S1 or S2
-- **better than the original**: shippable, plus fixes from
-  `graplica-entrepreneur`. This is the goal. A straight copy has no reason to exist.
+Run `parity graplica/features.csv --qa graplica/qa.json` for the reviewed build.
+Report the returned verdict, blockers, missing evidence and deferred scope.
+Describe verified differentiators separately and link their evidence.
 
 Give honest numbers. A clone at 62% is at 62%.
 

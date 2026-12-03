@@ -43,7 +43,7 @@ python <plugin_root>/scripts/graplica.py reviews graplica/reviews.csv --out grap
   illegal in the US (the FTC's 2024 rule) and in many other places.
 - **Reviewers are not your testimonials.** Their words are research. Do not
   put them on your landing page.
-- **No PII in `graplica/reviews.csv` (GDPR/KVKK).** Store only `source,url,date,rating,text`.
+- **No PII in `graplica/reviews.csv` (GDPR/KVKK).** Before saving a row, review the excerpt and its URL (including query and fragment) for names, emails, account IDs and signed or private links. Select a verbatim non-identifying excerpt and a public permalink. Omit the row if either cannot be retained safely. Store only `source,url,date,rating,text`.
   Never record reviewer names, handles, emails, or profile URLs.
 - **Multilingual reviews:** `themes.json` and the negation filter ship in
   English by default; for non-English markets, add localized patterns to a

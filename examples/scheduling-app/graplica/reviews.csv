@@ -1,0 +1,3 @@
+source,url,date,rating,text
+synthetic,https://example.invalid/reviews/time-zone,2026-12-02,2,I wish I could see my local time and the host time before confirming.
+synthetic,https://example.invalid/reviews/praise,2026-12-02,5,The price is fair and customer service is excellent.

@@ -30,6 +30,9 @@ reported next to the feature score, and the overall score is
 
 import argparse
 import csv
+import hashlib
+from pathlib import Path, PureWindowsPath
+import re
 import json
 import sys
 
@@ -55,6 +58,8 @@ def load(path):
                                   % (path, need))
         rows = []
         for i, raw in enumerate(reader, start=2):
+            if None in raw:
+                raise MatrixError("line %d has extra CSV fields" % i)
             row = {(k or "").strip().lower(): (v or "").strip() for k, v in raw.items()}
             if not row.get("feature"):
                 continue
@@ -119,6 +124,7 @@ def score(rows):
         "counted": len(counted),
         "must_have_done": sum(1 for r in musts if r["credit"] == 1.0),
         "must_have_total": len(musts),
+        "deferred_must_haves": [brief(r) for r in skipped if WEIGHT.get(r.get("priority", "").lower()) == 3],
         "by_area": by_area,
         "missing": [brief(r) for r in missing],
         "skipped": [brief(r) for r in skipped],
@@ -159,6 +165,8 @@ def render(result, markdown=False):
     out.append("features %.1f  (%d counted, must-haves %d of %d done)" % (
         result["feature_score"], result["counted"], result["must_have_done"],
         result["must_have_total"]))
+    if result["deferred_must_haves"]:
+        out.append("Outside scored scope: %d deferred must-have(s)." % len(result["deferred_must_haves"]))
     if "layout_score" in result:
         out.append("layout   %.1f  (%d screens compared)" % (
             result["layout_score"], len(result["visual"])))
@@ -198,7 +206,98 @@ def render(result, markdown=False):
         out.append("%sFix in the matrix" % h)
         for p in result["problems"]:
             out.append("- %s" % p)
+    if "readiness" in result:
+        qa = result["readiness"]
+        out.append("QA verdict: " + qa["verdict"])
+        out.extend("- " + msg for msg in qa["blockers"] + qa["missing_evidence"])
+        out.extend("- Deferred from scope: " + name for name in qa["deferred"])
     return "\n".join(out)
+
+
+def readiness(result, rows, report_path, expected_build=None):
+    path = Path(report_path)
+    blockers = []
+    gaps = list(result["problems"])
+    if not result["counted"]:
+        gaps.append("No reference features in scored scope")
+    elif result["feature_score"] < 80:
+        blockers.append("Feature parity below 80")
+    musts = set()
+    for row in rows:
+        if WEIGHT.get(row["priority"].lower()) != 3:
+            continue
+        name, status = row["feature"], row["clone"].lower()
+        if status == "skip":
+            if not row.get("notes"):
+                gaps.append("Missing deferral reason: " + name)
+            continue
+        musts.add(name)
+        if CREDIT.get(status) != 1:
+            blockers.append("Incomplete must-have: " + name)
+
+    if not path.exists():
+        report = {}
+        gaps.append("Missing QA report")
+    else:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(report, dict):
+            raise ValueError("QA report must be an object")
+    build = report.get("build")
+    if not isinstance(build, str) or not build.strip():
+        gaps.append("Missing tested build")
+    if expected_build and expected_build != build:
+        gaps.append("QA report belongs to a different build")
+    bugs = report.get("bugs")
+    if bugs is None:
+        gaps.append("Bug review missing")
+        bugs = []
+    tests = report.get("tests", [])
+    if not isinstance(tests, list) or not isinstance(bugs, list):
+        raise ValueError("QA tests and bugs must be arrays")
+    for bug in bugs:
+        if (not isinstance(bug, dict) or not isinstance(bug.get("id"), str) or not bug["id"].strip()
+                or bug.get("severity") not in ("S1", "S2", "S3", "S4")
+                or bug.get("status") not in ("open", "fixed")):
+            raise ValueError("Each bug needs an id, severity and open/fixed status")
+        if bug["severity"] in ("S1", "S2") and bug["status"] == "open":
+            blockers.append("Open %s: %s" % (bug["severity"], bug["id"]))
+    if not tests:
+        gaps.append("No acceptance tests recorded")
+    covered = set()
+    for test in tests:
+        if (not isinstance(test, dict) or not isinstance(test.get("id"), str) or not test["id"].strip()
+                or test.get("result") not in ("pass", "fail", "pending")):
+            raise ValueError("Each test needs an id and pass/fail/pending result")
+        name = test["id"]
+        if test["result"] == "fail":
+            blockers.append("Failed acceptance test: " + name)
+            continue
+        if test["result"] == "pending":
+            gaps.append("Pending acceptance test: " + name)
+            continue
+        features = test.get("features", [])
+        if not isinstance(features, list) or not all(isinstance(value, str) for value in features):
+            raise ValueError("Test features must be an array of feature names")
+        proof = test.get("evidence")
+        digest = test.get("sha256")
+        if not proof or not digest:
+            gaps.append("Missing test evidence: " + name)
+            continue
+        if (not isinstance(proof, str) or PureWindowsPath(proof).drive or "\\" in proof
+                or any(part in ("", ".", "..") for part in proof.split("/"))
+                or not isinstance(digest, str) or not re.fullmatch("[a-f0-9]{64}", digest)):
+            raise ValueError("Invalid evidence file or SHA-256: " + name)
+        file = (path.parent / proof).resolve()
+        if not file.is_relative_to(path.parent.resolve()):
+            raise ValueError("Evidence must be inside the QA report directory")
+        if not file.is_file() or not file.stat().st_size or hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+            gaps.append("Missing or changed evidence: " + proof)
+        else:
+            covered.update(features)
+    gaps.extend("No verified passing test for: " + feature for feature in sorted(musts - covered))
+    verdict = "blocked" if blockers else "incomplete" if gaps else "ready"
+    return {"verdict": verdict, "build": build, "blockers": blockers, "missing_evidence": gaps,
+            "deferred": [row["feature"] for row in result["deferred_must_haves"]]}
 
 
 def main(argv=None):
@@ -209,16 +308,25 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--markdown", action="store_true")
     ap.add_argument("--fail-under", type=float)
+    ap.add_argument("--qa", help="QA report for a scoped release verdict")
+    ap.add_argument("--build", help="Expected build identifier for the QA report")
     args = ap.parse_args(argv)
+    if args.build and not args.qa:
+        ap.error("--build requires --qa")
     try:
-        result = combine(score(load(args.matrix)), visual_scores(args.visual))
-    except (MatrixError, OSError, ValueError) as exc:
+        rows = load(args.matrix)
+        result = combine(score(rows), visual_scores(args.visual))
+        if args.qa:
+            result["readiness"] = readiness(result, rows, args.qa, args.build)
+    except (MatrixError, OSError, ValueError, csv.Error) as exc:
         print("parity: %s" % exc, file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(result, indent=2))
     else:
         print(render(result, markdown=args.markdown))
+    if args.qa and result["readiness"]["verdict"] != "ready":
+        return 1
     if args.fail_under is not None and result["overall"] < args.fail_under:
         return 1
     return 0

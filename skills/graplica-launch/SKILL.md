@@ -74,7 +74,7 @@ python <plugin_root>/scripts/graplica.py listing graplica/launch/listing.json
 ```
 
 It checks App Store limits (name 30, subtitle 30, promotional text 170,
-keywords 100, description 4000) and Google Play's (title 30, short
+keywords 100 UTF-8 bytes, description 4000) and Google Play's (title 30, short
 description 80, full 4000), counts characters the way a person does, flags
 ranking and price claims in short fields, emoji, wasted keyword characters,
 and **any name from `avoid`** anywhere in the listing. Exit 1 on an error.

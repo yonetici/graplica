@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"id":"implicit-matrix","category":"implicit","prompt":"For our Graplica rebuild, compute feature parity and list missing must-haves.","expectedSkill":"graplica-diff"},
+    {"id":"implicit-design","category":"implicit","prompt":"Check typography and contrast ratios for our Graplica design tokens.","expectedSkill":"graplica-design"},
+    {"id":"overlap-design-launch","category":"overlapping","prompt":"Before launch, check WCAG contrast in the Graplica design tokens.","expectedSkill":"graplica-design"},
+    {"id":"overlap-brand-deploy","category":"overlapping","prompt":"Our Graplica rebrand still needs a new name, palette and voice guide before deployment.","expectedSkill":"graplica-brand"},
+    {"id":"tr-brand","category":"turkish","prompt":"Graplica için özgün marka adı ve renk paleti öner.","expectedSkill":"graplica-brand"},
+    {"id":"tr-deploy","category":"turkish","prompt":"Graplica projesinin üretime geçiş kontrollerini çalıştır.","expectedSkill":"graplica-deploy"},
+    {"id":"tr-unrelated","category":"turkish","prompt":"Takvim ekranında küçük bir yazım hatası var.","expectedSkill":null}
+  ]
+}

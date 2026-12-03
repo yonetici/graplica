@@ -1,6 +1,7 @@
 name: Graplica CI
 
 on:
+  workflow_call:
   push:
     branches: [main]
   pull_request:
@@ -33,7 +34,31 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Run honest trigger routing evals
-        run: python scripts/eval_triggers.py
+        run: |
+          python scripts/eval_triggers.py
+          python scripts/eval_triggers.py --cases evals/diagnostic_cases.json
 
       - name: Smoke-test clean plugin packager
         run: python scripts/graplica.py package --out ./dist-plugin --overwrite
+
+      - name: Verify packaged tools against a separate workspace
+        run: python tests/smoke_bundle.py ./dist-plugin
+
+      - name: Verify appointment time zones in the packaged demo
+        run: node tests/confirm_demo.cjs ./dist-plugin
+
+  firestore-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run booking contract against the Firestore emulator
+        working-directory: examples/scheduling-app
+        run: npx --yes firebase-tools@14.17.0 emulators:exec --config firebase.json --only firestore --project demo-graplica "python3 booking_acceptance.py --firestore-emulator"

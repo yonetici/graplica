@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slotwise booking form states</title>
+<style>
+body { font: 1rem/1.5 system-ui; background: #f8fafc; color: #0f172a; margin: 1rem; }
+section { max-inline-size: 24rem; margin: 2rem auto; }
+label, input { display: block; }
+input, button { font: inherit; max-inline-size: 100%; box-sizing: border-box; }
+input { border: 1px solid #64748b; padding: .5rem; }
+button { background: #4f46e5; color: #fff; border: 0; padding: .6rem; }
+button:hover { background: #3730a3; }
+button:disabled { background: #e2e8f0; color: #475569; }
+:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }
+.error { color: #991b1b; }
+</style>
+<section>
+<h1>Randevu saatinizi değiştirme talebini onaylayın</h1>
+<label for="date">Tercih ettiğiniz yeni randevu tarihi</label>
+<input id="date" aria-invalid="true" aria-describedby="error"><p class="error" id="error">Lütfen geçerli bir tarih girin.</p>
+<button type="button">Uygun saatleri göster</button> <button disabled>Onayla</button>
+</section>
+<section dir="rtl" lang="ar">
+<h2>تغيير موعد الحجز</h2>
+<label for="arabic-date">التاريخ الجديد</label>
+<input id="arabic-date"><p><button type="button">عرض الأوقات المتاحة</button></p>
+</section>
+</html>

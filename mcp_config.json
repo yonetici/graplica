@@ -2,7 +2,7 @@
   "mcpServers": {
     "graplica-tools": {
       "command": "python",
-      "args": ["scripts/graplica_mcp.py"]
+      "args": ["${PLUGIN_ROOT}/scripts/graplica_mcp.py"]
     }
   }
 }
