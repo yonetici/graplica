@@ -4,6 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
+| 1.6.x (current) | Yes |
 | 1.5.x | Yes |
 | 1.4.x | Yes |
 | < 1.4.0 | Please upgrade to the latest release |
