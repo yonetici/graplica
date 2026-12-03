@@ -83,8 +83,14 @@ Süreler kapasite varsayımı içeren planlama aralıklarıdır. İlk on günlü
 
 - **Faz 1 tamamlandı.** İlerleme koruma, alıntı seçimi, kontrast doğrulaması, mağaza alan sınırı ve arşiv demosu yerel testlerden geçti.
 - **Faz 2 sürüyor.** Yorum-karar-test bağlantısı, ortak QA kararı ve isteğe bağlı MCP çalışma alanı sınırı uygulandı. Yerel SQLite örneğinde kalıcı rezervasyon, çakışan istekler, yeniden deneme ve iki sentetik hesabın ayrımı HTTP üzerinden doğrulandı. Firestore emülatörü 1.19.8 üzerinde aynı HTTP senaryoları geçti. Uygulama yeniden başladıktan sonra her takımın tek kayıt ve doğru makbuza sahip olduğu doğrudan depodan doğrulandı. Kimliksiz doğrudan okuma 403 döndürdü. Bağımsız ekip kabulü açık.
-- **Faz 3 kısmen tamamlandı.** Yerel tekrarlanabilir arşiv ve kapsam raporu doğrulandı. Yerel kanca performans ölçümü tamamlandı. Paketlenen varlıklar, kaynak atıfları ve uzaktan yüklenen rozetler README envanterine eklendi. Ortak araçların kontrollü CLI pilotu tamamlandı. GitHub Actions üzerinde Python 3.10–3.13 ile Ubuntu, macOS ve Windows kombinasyonlarının 12’si de geçti. Firestore kabul işiyle birlikte sonuç 13/13. İki istemcide uçtan uca görev karşılaştırması açık. [72cb82c için CI sonuçları](https://github.com/yonetici/graplica/actions/runs/47066903148)
+- **Faz 3 kısmen tamamlandı.** Yerel tekrarlanabilir arşiv ve kapsam raporu doğrulandı. Yerel kanca performans ölçümü tamamlandı. Paketlenen varlıklar, kaynak atıfları ve uzaktan yüklenen rozetler README envanterine eklendi. Ortak araçların kontrollü CLI pilotu tamamlandı. GitHub Actions üzerinde Python 3.10–3.13 ile Ubuntu, macOS ve Windows kombinasyonlarının 12’si de geçti. Firestore kabul işiyle birlikte sonuç 13/13. Windows üzerinde Antigravity rezervasyon pilotu 5/5 geçti. Replica istemci koşusu atlandığı için eşleştirilmiş karşılaştırma açık. [72cb82c için CI sonuçları](https://github.com/yonetici/graplica/actions/runs/47066903148)
 - **Faz 4 açık.** Tasarım ortaklarıyla pilot, ikinci projede kullanım ve karşılaştırmanın bağımsız tekrarı saha çalışması gerektiriyor.
+
+## Windows rezervasyon pilotu
+
+Katılımcının paylaştığı `trial.py score` çıktısında Antigravity için `edited: true` ve `passed: 5` görüldü. Aynı slot için iki ayrı isteğin çakışması, aynı anahtarla tekrar, eşzamanlı tekrar, yeni süreçte kaydın okunması ve kiracı izolasyonu kontrollerinin her biri `true` döndü. [Ortak kabul testi](../tests/client_trial/judge.py)
+
+Antigravity teslim notunda `graplica-backend` ve `graplica-test` becerilerinin kullanıldığı, istemci modelinin “Gemini 4 Neon (Medium)” olarak göründüğü ve kendi yazdığı 11 regresyon testinin 2,609 saniyede geçtiği bildirildi. Toplam görev süresi kaydedilmedi. Claude Code/Replica koşusu katılımcının tercihiyle atlandı. Çıktıdaki `edited: false` ve `passed: 0` başlangıç dosyasının ölçümüdür. Bu pilotun örneklem büyüklüğü tek istemcide bir teslimdir.
 
 ## Ortak CLI araçlarında kontrollü pilot
 
