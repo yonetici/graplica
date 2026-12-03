@@ -1,6 +1,7 @@
 """Prepare, launch and score the two-client booking trial on one computer."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -61,8 +62,15 @@ if __name__ == "__main__":
         prepare(folder)
     elif args.action == "claude":
         exe = shutil.which("claude")
+        if not exe and sys.platform == "win32":
+            locations = [Path.home() / ".local/bin"]
+            if os.environ.get("LOCALAPPDATA"):
+                locations.append(Path(os.environ["LOCALAPPDATA"]) / "Microsoft/WinGet/Links")
+            exe = shutil.which("claude.exe", path=os.pathsep.join(map(str, locations)))
         if not exe:
-            parser.error("Claude Code CLI must be available on PATH")
+            parser.error("Claude Code CLI not found. Verify 'claude --version' in a fresh terminal. "
+                         "On Windows, install with 'winget install --id Anthropic.ClaudeCode -e' "
+                         "if needed, then rerun only the claude step.")
         raise SystemExit(subprocess.call([exe, "--plugin-dir", str(folder / "replica-plugin")],
                                          cwd=folder / "claude"))
     else:
