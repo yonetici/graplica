@@ -5,7 +5,8 @@ description: >-
   own identity: name candidates with screening checklists, a distinct WCAG-AA
   palette, logo brief, voice guide, and a codebase leftover sweep via
   graplica/brand.json. Use during a Graplica pipeline after
-  graplica-entrepreneur or before graplica-launch. Do not use for unrelated
+  graplica-entrepreneur or before graplica-launch.
+  Marka adı, renk paleti ve görsel kimlik seçimini destekler. Do not use for unrelated
   renaming tasks.
 ---
 
@@ -100,7 +101,7 @@ python <plugin_root>/scripts/graplica.py sweep . --config graplica/brand.json
 It searches file contents and file names for the original's name (also inside
 identifiers like `CalendlyEmbed`), domains and colours, skipping
 `node_modules`, build output and the `graplica/` planning
-folder. Exit 1 means something is left. Fix until it says clean. Also check by
+folder. List exact generated HTML/XML paths in `outputs` to require them. Exit 1 means unresolved findings. Keep intentional notices with a reviewed per-occurrence `allowlist` entry as documented in the README. Also check by
 eye: the favicon, the page titles, the email templates, the OG image, the app
 icon.
 

@@ -2,21 +2,110 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Graplica Brand Sweep Config",
   "type": "object",
-  "required": ["avoid"],
   "properties": {
     "avoid": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
-      "minItems": 1
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "domains": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "colors": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" }
+      "items": {
+        "type": "string",
+        "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Exact relative HTML or XML file, including build output."
+      }
+    },
+    "allowlist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "kind",
+          "match",
+          "lineText",
+          "column",
+          "reason"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "match": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lineText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "name",
+              "domain",
+              "color"
+            ]
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "anyOf": [
+    {
+      "required": [
+        "avoid"
+      ],
+      "properties": {
+        "avoid": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "domains"
+      ],
+      "properties": {
+        "domains": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "colors"
+      ],
+      "properties": {
+        "colors": {
+          "minItems": 1
+        }
+      }
+    }
+  ]
 }

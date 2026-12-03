@@ -7,7 +7,7 @@ Date: {{YYYY-MM-DD}}  Commit: {{sha}}  Go from user: {{yes / not yet}}
 - [ ] e2e suite green: {{n passed / n}}
 - [ ] no open S1 or S2 bugs
 - [ ] parity: all must-haves done ({{n/n}}), feature score {{n}}
-- [ ] rebrand sweep clean (`sweep.py` exit 0)
+- [ ] build completed, selected output files present, rebrand sweep has zero blocking findings (`sweep.py` exit 0)
 - [ ] store listing passes (`listing.py` exit 0), if shipping to stores
 - [ ] production build passes
 - [ ] privacy policy and terms live, every processor listed

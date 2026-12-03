@@ -2,6 +2,31 @@
 
 All notable changes to the **Graplica** Antigravity plugin are documented in this file.
 
+## Unreleased
+
+- Count every blocking brand match in the deploy hook while retaining only the first three examples. CLI and MCP sweeps still return the full findings list.
+
+- Add an optional local SQLite booking server to the scheduling demo. Concurrent requests, retries, restart persistence and separate team calendars are checked through its HTTP API in the packaged acceptance suite.
+
+- Allow teams to restrict MCP file arguments to explicit workspace roots through the server environment.
+
+- Share a build-scoped QA verdict between parity CLI, MCP and agent guidance. Report blocking defects, missing acceptance evidence and deferred scope separately.
+
+- Link scheduling feedback to the implemented feature and packaged acceptance test. The read-only `evidence` CLI identifies stale quotes, feature rows and reviewed files.
+
+- Add optional CLI and MCP sweep coverage reports. Default results omit surrounding source text. Hook audit records use decision codes instead of command arguments.
+- Generate reproducible ZIP and tar.gz archives and publish SHA256SUMS. Release tags run the platform test matrix before packaging. MCP reads the packaged manifest version.
+
+- Preserve existing pipeline progress across repeated initialization and serialize state updates. Add read-only `state verify` for completed stage artifacts.
+- Ship working demos in the bundle, including a synthetic request and a dual-time-zone appointment preview. Report must-haves deferred from the parity score.
+- Quote the occurrence used to classify a review. Require valid contrast pairs and enforce the iOS keywords limit in UTF-8 bytes.
+- Stage plugin upgrades before replacing an existing installation and test the extracted archives using their own fixtures.
+
+- Review individual brand matches with exact, reasoned approvals in the CLI, MCP and deploy hook. Require selected generated HTML/XML files and report unused approvals.
+- Validate stage CSV files with their consumers, validate brand settings and audit invalid configurations. Check sweep deadlines within directories and files.
+- Check release tags and exercise extracted archives from an independent workspace. Add diagnostic routing cases, accessibility examples and a reproducible deploy guard demo.
+- Verified in Antigravity on 2026-12-03. The MCP sweep approved the license notice and migration heading and flagged the old OG title. The pre-deploy hook denied the simulated deploy command (`echo "vercel --prod"`). After only the OG title changed, the sweep reported two approvals and zero blocking matches, and the same command exited 0.
+
 ## [1.5.0] - 2026-12-02
 
 ### CI, Cross-Platform & Release Automation

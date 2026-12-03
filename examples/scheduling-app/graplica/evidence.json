@@ -1,0 +1,30 @@
+[
+  {
+    "id": "booking-time-zones",
+    "feature": "Show host time alongside guest time",
+    "reviewUrl": "https://example.invalid/reviews/time-zone",
+    "quote": "I wish I could see my local time and the host time before confirming.",
+    "files": [
+      {
+        "role": "decision",
+        "path": "graplica/fixes.md",
+        "sha256": "8d11c83e5883481f774d6533cac97a408fe54cf8576e0864e7798d46bb45e03b"
+      },
+      {
+        "role": "implementation",
+        "path": "confirm.html",
+        "sha256": "bc0c2095803ae20c9f32986301149ad66d7d94ecd82be513e7647afcf79221de"
+      },
+      {
+        "role": "implementation",
+        "path": "confirm.js",
+        "sha256": "242836aa7ae81a90f1ecb80bd9b1db8098a40f59da786454efbd3043e93b7e56"
+      },
+      {
+        "role": "test",
+        "path": "confirm.test.cjs",
+        "sha256": "b397eaa9a9c7130a189933d82c3c19e6f7dbc1c03753cc96e1e61c7412527063"
+      }
+    ]
+  }
+]

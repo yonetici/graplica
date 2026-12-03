@@ -1,0 +1,3 @@
+Local Firestore emulator 1.19.8, demo-graplica, repository firestore.rules.
+Command: python3 booking_acceptance.py --firestore-emulator
+2 tests passed. Distinct requests for the same team and slot returned 201 and 409. Four concurrent copies of one request returned one receipt. After the HTTP server restarted, Firestore held one matching document per team. Both unauthenticated document reads returned 403.

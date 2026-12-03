@@ -1,0 +1,21 @@
+{
+  "avoid": ["AcmeCal"],
+  "allowlist": [
+    {
+      "file": "LICENSE",
+      "kind": "name",
+      "match": "AcmeCal",
+      "lineText": "Copyright AcmeCal",
+      "column": 11,
+      "reason": "Retain the original attribution."
+    },
+    {
+      "file": "index.html",
+      "kind": "name",
+      "match": "AcmeCal",
+      "lineText": "<h1>Moving from AcmeCal</h1>",
+      "column": 17,
+      "reason": "Identify the source product in the migration guide."
+    }
+  ]
+}

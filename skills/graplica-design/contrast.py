@@ -86,13 +86,15 @@ def default_pairs(cols):
 
 def check(cols, pairs):
     rows = []
-    for p in pairs:
-        if len(p) < 2:
-            continue
+    if not isinstance(pairs, list) or not pairs:
+        raise ValueError("expected a nonempty list of contrast pairs")
+    for i, p in enumerate(pairs, 1):
+        if not isinstance(p, (tuple, list)) or len(p) not in (2, 3) or not all(isinstance(v, str) for v in p):
+            raise ValueError("pair %d requires foreground, background and optional size" % i)
         fg, bg = p[0], p[1]
         size = p[2] if len(p) > 2 else "normal"
         if size not in NEEDS:
-            size = "normal"
+            raise ValueError("pair %d has unknown size: %s" % (i, size))
         if fg not in cols or bg not in cols:
             rows.append({"fg": fg, "bg": bg, "size": size, "error": "unknown token"})
             continue
@@ -134,18 +136,18 @@ def main(argv=None):
         else:
             with open(a.args[0], encoding="utf-8") as fh:
                 tokens = json.load(fh)
+            if not isinstance(tokens, dict):
+                raise ValueError("expected a token object")
             cols = colours(tokens)
-            pairs = tokens.get("pairs") or default_pairs(cols)
+            pairs = tokens.get("pairs", default_pairs(cols))
+        rows = check(cols, pairs)
     except (OSError, ValueError) as exc:
         print("contrast: %s" % exc, file=sys.stderr)
         return 2
-    if not pairs:
-        print("contrast: no pairs to check. Add a \"pairs\" list to the token file.",
-              file=sys.stderr)
-        return 2
-    rows = check(cols, pairs)
     print(json.dumps(rows, indent=2) if a.json else render(rows))
-    return 1 if any("error" in r or not r["aa"] for r in rows) else 0
+    if any("error" in r for r in rows):
+        return 2
+    return int(any(not r["aa"] for r in rows))
 
 
 if __name__ == "__main__":

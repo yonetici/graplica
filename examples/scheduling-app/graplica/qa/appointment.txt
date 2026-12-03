@@ -1,0 +1,1 @@
+Appointment preview and lost-response retry passed for the demo.

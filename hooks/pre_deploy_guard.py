@@ -4,7 +4,7 @@ when graplica/brand.json exists and sweep.py finds leftover target-app
 identifiers, domains, or brand colours in the workspace.
 
 Input (stdin): Antigravity PreToolUse JSON payload.
-Output (stdout): {"decision": "allow" | "deny", "reason": "..."}
+Output (stdout): {"decision": "allow" | "ask" | "deny", "reason": "..."}
 """
 
 import datetime
@@ -49,7 +49,7 @@ def load_sweep():
     return mod
 
 
-def _write_audit(cwd, cmd, decision, reason):
+def _write_audit(cwd, decision, reason):
     if not cwd or decision == "allow":
         return
     log_dir = os.path.join(cwd, "graplica")
@@ -58,7 +58,7 @@ def _write_audit(cwd, cmd, decision, reason):
     entry = {
         "timestamp": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "decision": decision,
-        "command": (cmd or "")[:120],
+        "event": "pre_deploy",
         "reason": reason,
     }
     try:
@@ -86,39 +86,52 @@ def evaluate(payload):
     if not os.path.isfile(brand_cfg):
         return {"decision": "allow"}
 
+    sweep_mod = load_sweep()
     try:
         with open(brand_cfg, encoding="utf-8") as fh:
             cfg = json.load(fh)
+        sweep_mod.validate_config(cfg, require_targets=True)
     except (OSError, ValueError) as exc:
-        return {
-            "decision": "deny",
-            "reason": "Graplica pre-deploy guard: invalid graplica/brand.json (%s). Fix it before deploying." % exc,
-        }
+        reason = "Graplica pre-deploy guard: invalid graplica/brand.json (%s)." % exc
+        _write_audit(cwd, "deny", "invalid_brand_config")
+        return {"decision": "deny", "reason": reason}
 
     avoid = cfg.get("avoid", [])
     domains = cfg.get("domains", [])
     colors = cfg.get("colors", [])
-    if not (avoid or domains or colors):
-        return {"decision": "allow"}
 
-    sweep_mod = load_sweep()
+    count = 0
+    sample = []
+
+    def count_blocking(finding):
+        nonlocal count
+        if finding["status"] == "blocking":
+            count += 1
+            if len(sample) < 3:
+                sample.append("%s (%s)" % (finding["file"], finding["kind"]))
+
     try:
-        hits = sweep_mod.sweep(cwd, avoid=avoid, domains=domains, colors=colors, max_seconds=15.0)
+        sweep_mod.sweep(cwd, avoid=avoid, domains=domains, colors=colors, max_seconds=15.0,
+                        outputs=cfg.get("outputs", []), allowlist=cfg.get("allowlist", []),
+                        on_finding=count_blocking)
+    except ValueError as exc:
+        reason = "Graplica pre-deploy guard: %s" % exc
+        _write_audit(cwd, "deny", "scan_error")
+        return {"decision": "deny", "reason": reason}
     except sweep_mod.SweepTimeout:
         reason = (
             "Graplica pre-deploy guard timed out scanning a large repository (15s budget). "
             "Run graplica sweep manually before confirming deploy."
         )
-        _write_audit(cwd, cmd, "ask", reason)
+        _write_audit(cwd, "ask", "scan_timeout")
         return {"decision": "ask", "reason": reason}
-    if hits:
-        sample = ", ".join("%s (%s)" % (h["file"], h["kind"]) for h in hits[:3])
+    if count:
         reason = (
             "Graplica pre-deploy guard blocked deploy: %d leftover reference(s) "
-            "to the target product found (%s). Run graplica sweep and clean all hits first."
-            % (len(hits), sample)
+            "to the target product found (%s). Run graplica sweep and resolve the blocking matches."
+            % (count, ", ".join(sample))
         )
-        _write_audit(cwd, cmd, "deny", reason)
+        _write_audit(cwd, "deny", "blocking_matches")
         return {"decision": "deny", "reason": reason}
     return {"decision": "allow"}
 

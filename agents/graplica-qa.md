@@ -23,6 +23,7 @@ product build.
    - `sweep` with `--config graplica/brand.json`
 4. Log only reproduced bugs in `graplica/bugs.md` with severity (S1-S4), exact
    reproduction steps, expected vs actual results, and evidence paths.
-5. Return a concise release verdict: **not shippable** (open S1 or missing
-   must-have), **shippable**, or **differentiated** (shippable plus user-pain
-   fixes verified).
+5. Record the build, reviewed bugs and acceptance results in `graplica/qa.json`
+   using the README example. Run `parity graplica/features.csv --qa graplica/qa.json`
+   and return its scoped verdict (ready, blocked or incomplete), blockers,
+   missing evidence and deferred must-haves. Report verified user-pain fixes separately.

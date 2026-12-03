@@ -1,0 +1,34 @@
+{
+  "build": "scheduling-booking-2",
+  "bugs": [],
+  "tests": [
+    {
+      "id": "local-and-host-times",
+      "result": "pass",
+      "features": [
+        "Local time preview",
+        "Show host time alongside guest time"
+      ],
+      "evidence": "qa/appointment.txt",
+      "sha256": "3350dc9f4d1c17eeaf4d48c547e09c12a81b773c03692c019a58c5b4047abb6b"
+    },
+    {
+      "id": "persistent-booking-http",
+      "result": "pass",
+      "features": [
+        "Persist a reservation"
+      ],
+      "evidence": "qa/booking-http.txt",
+      "sha256": "cbde1ccabd22ca300676dd4a4360a985312982a8fd34a7d9a8e87f0fbb00c90c"
+    },
+    {
+      "id": "firestore-booking-http",
+      "result": "pass",
+      "features": [
+        "Persist a reservation"
+      ],
+      "evidence": "qa/booking-firestore.txt",
+      "sha256": "a8bef3b30244db2e463850100c3e475f456be2058da25bea92b614a8025144ef"
+    }
+  ]
+}

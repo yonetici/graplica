@@ -99,6 +99,8 @@ def load_reviews(path):
         kept, dropped, dupes = [], 0, 0
         seen = set()
         for i, raw in enumerate(reader, start=2):
+            if None in raw:
+                raise FeedbackError("line %d has extra CSV fields" % i)
             row = {(k or "").strip().lower(): (v or "").strip() for k, v in raw.items()}
             url, text = row.get("url", ""), row.get("text", "")
             if not url or not text or not re.match(r"^https?://", url):
@@ -136,18 +138,23 @@ def weight(review, today, months):
 
 
 def snippet(text, pattern, limit=220):
-    """The first sentence of text that matches pattern, verbatim."""
-    for sent in SENTENCE.split(text):
-        if pattern.search(sent):
-            s = sent.strip()
-            if len(s) > limit:
-                m = pattern.search(s)
-                start = max(0, m.start() - limit // 2)
-                s = s[start:start + limit].strip()
-                s = ("..." if start > 0 else "") + s + "..."
-            return s
-    s = text.strip()
-    return s if len(s) <= limit else s[:limit].rstrip() + "..."
+    match = pattern.search(text)
+    return excerpt(text, match, limit) if match else text.strip()[:limit]
+
+
+def excerpt(text, match, limit=220):
+    start, end = 0, len(text)
+    for boundary in SENTENCE.finditer(text):
+        if boundary.end() <= match.start():
+            start = boundary.end()
+        elif boundary.start() >= match.end():
+            end = boundary.start()
+            break
+    if end - start <= limit:
+        return text[start:end].strip()
+    left = max(start, min(match.start() - limit // 2, end - limit))
+    right = max(left + limit, match.end())
+    return ("..." if left > start else "") + text[left:right].strip() + ("..." if right < end else "")
 
 
 NEGATION_WORDS = {
@@ -159,7 +166,14 @@ NEGATION_WORDS = {
 }
 
 
-def _has_non_negated_match(text, pattern):
+# Neutral mentions (price, subscription, customer service) are poor evidence
+# when the reviewer explicitly praises that very topic.
+PRAISE = r"(?:fair|reasonable|affordable|excellent|great|good|helpful|responsive)"
+POSITIVE_AFTER = re.compile(r"^\s+(?:(?:is|are|was|were|seems?)\s+)(?:very\s+)?" + PRAISE + r"\b", re.I)
+POSITIVE_BEFORE = re.compile(r"\b" + PRAISE + r"\s+$", re.I)
+
+
+def first_supported_match(text, pattern, theme_id):
     for m in pattern.finditer(text):
         prefix = text[max(0, m.start() - 36):m.start()].lower()
         # Normalize basic Latin/Turkish diacritics for negation lookup
@@ -175,8 +189,16 @@ def _has_non_negated_match(text, pattern):
             continue
         if any(w in NEGATION_WORDS for w in words):
             continue
-        return True
-    return False
+        if theme_id in ("pricing", "support"):
+            # Some support patterns include the verb in the match.
+            topic_end = re.sub(r"\s+(?:is|was)$", "", m.group(), flags=re.I)
+            tail = text[m.start() + len(topic_end):]
+            if POSITIVE_AFTER.match(tail) or POSITIVE_BEFORE.search(prefix):
+                continue
+        if re.match(r"\s+(?:değil|degil)\b", text[m.end():], re.I):
+            continue
+        return m
+    return None
 
 
 def analyse(reviews, themes, request_patterns, today=None, months=18):
@@ -190,13 +212,14 @@ def analyse(reviews, themes, request_patterns, today=None, months=18):
         w = weight(rv, today, months)
         matched = False
         for t in themes:
-            hit = next((p for p in t["patterns"] if _has_non_negated_match(rv["text"], p)), None)
+            hit = next((match for p in t["patterns"]
+                        if (match := first_supported_match(rv["text"], p, t["id"])) is not None), None)
             if hit is None:
                 continue
             matched = True
             res = results[t["id"]]
             res["score"] += w
-            res["reviews"].append({"rv": rv, "quote": snippet(rv["text"], hit)})
+            res["reviews"].append({"rv": rv, "quote": excerpt(rv["text"], hit)})
         req = next((p for p in request_patterns if p.search(rv["text"])), None)
         if req is not None:
             requests.append({"quote": snippet(rv["text"], req), "url": rv["url"],

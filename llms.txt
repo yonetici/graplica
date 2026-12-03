@@ -17,15 +17,18 @@
 - Default stacks: Google Cloud / Firebase (Firebase Auth, Cloud SQL / Data Connect, Firestore, Firebase App Hosting, Cloud Run, Flutter, Gemini API) and standard web stacks (Next.js, Postgres, Vercel, Supabase)
 - Safety controls: Deterministic PreToolUse deploy guard hook with JSONL audit log, PNG decompression bomb cap, `.env`/secret file skip, Indirect Prompt Injection defense, automatic `graplica/.gitignore` for reference screenshots
 
+The development build supports reasoned per-occurrence brand approvals and selected generated HTML/XML files. The CLI, MCP server and deploy hook use the same sweep policy.
+
 ## Core Files
 
 - `README.md`: Overview, 60-second Quickstart, 10-second Showcase, Comparison Table, MCP Tools, FAQ, Troubleshooting
 - `plugin.json`: Antigravity plugin manifest (v1.5.0)
 - `mcp_config.json`: Zero-dependency stdio MCP server config
 - `hooks.json`: Cross-platform PreToolUse rebrand deploy guard
+- `examples/brand-guard/`: Migration heading and license approvals with a blocking OG title
 - `examples/scheduling-app/`: End-to-end filled showcase artifacts
 - `schemas/`: JSON Schema Draft 2020-12 definitions (`state.schema.json`, `brand.schema.json`)
 - `scripts/graplica.py`: Unified CWD-safe CLI, smart artifact gate, and safe packager
-- `scripts/eval_triggers.py`: Executable deterministic 34-case trigger routing eval runner
+- `scripts/eval_triggers.py`: Local lexical routing evaluation with 34 baseline cases and 7 separate diagnostic cases
 - `SECURITY.md`: Security controls and vulnerability disclosure policy
 - `CHANGELOG.md`: Version history

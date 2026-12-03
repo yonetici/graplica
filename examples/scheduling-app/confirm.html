@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Confirm your appointment | Slotwise">
+<title>Confirm your appointment | Slotwise</title>
+<style>
+body { max-width: 35rem; margin: 3rem auto; padding: 0 1rem; font: 1.1rem/1.5 system-ui; color: #0f172a; }
+label, dt { display: block; font-weight: bold; }
+dd { margin: 0 0 1rem; }
+select, button { font: inherit; padding: .5rem; }
+</style>
+<main>
+<h1>Confirm your appointment</h1>
+<label for="zone">Your time zone</label>
+<select id="zone">
+<option>Europe/Istanbul</option><option>Europe/London</option><option>America/New_York</option>
+</select>
+<dl>
+<dt>Your local time</dt><dd id="guest"></dd>
+<dt>Host time (Europe/Belgrade)</dt><dd id="host"></dd>
+</dl>
+<button type="button" id="confirm">Confirm demo appointment</button>
+<p role="status" id="status"></p>
+</main>
+<script src="confirm.js"></script>
+</html>

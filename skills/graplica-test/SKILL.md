@@ -86,5 +86,4 @@ it pass, keep the test. Re-run the whole suite after each batch. Update
 ## Output
 
 `graplica/test-plan.md`, the specs, `graplica/bugs.md`, and a summary: cases
-run, passed, failed, bugs by severity, fixed so far. Ship nothing with an open
-S1. Next: `graplica-diff`.
+run, passed, failed, bugs by severity, fixed so far. Record the reviewed bugs and test results in `graplica/qa.json` for the QA verdict. Open S1 and S2 issues block release. Next: `graplica-diff`.

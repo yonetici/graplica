@@ -1,0 +1,583 @@
+{
+  "replica_commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+  "python": "3.14.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "tool_sha256": {
+    "Replica": {
+      "replica-brand/sweep.py": "e70165b721ff19465a820dfdb1fab5f8604ff7fed9515c245703ba21a707330d",
+      "replica-entrepreneur/reviews.py": "4e48d770727d6229ebdc398824bb947b919b5e267c5fcc23a11ab1be63995beb",
+      "replica-diff/parity.py": "208a2bd1d4168da24ddc1c29d5d011a8a22a90587cb0d430bd442165fe3c9c28",
+      "replica-entrepreneur/themes.json": "008d337c9dd3c33adb1aad24bb4c35feed776c5370b6b295cd67f306aaa3d754"
+    },
+    "Graplica": {
+      "graplica-brand/sweep.py": "6add4cb7f1c0690b750db809a7d1c382a3e80165458e10e7fd83159bc16bde04",
+      "graplica-entrepreneur/reviews.py": "3ac8808b10437f72765ec74b1dcdec922fee88d4c4a2945d5c0c45524db72eb5",
+      "graplica-diff/parity.py": "b7503b4b58f6b572038a8106f7d71b04344e18e487905cd5a62b8ea2587d2e2d",
+      "graplica-entrepreneur/themes.json": "10212479b05c5aa205b8e966ca7e35fc22e47cc2cc47bd6540b328914a825a42"
+    }
+  },
+  "runner_sha256": "984949ecfae69b86ae6439787332b17aa4d7fd5e7d490d59dc7f1a3a116fad16",
+  "fixture_sha256": {
+    "LICENSE": "074c9edb748e7f167e69460edeb825963851a9842a9724d26cf0cd8198209853",
+    "index.html": "887dfd063b1923d41b0b9c378dd6d6ca4e6d0a781a31211e7e96c0c4eb50595f",
+    "graplica/brand.json": "9473569916646eac243e5d94a1e7ce958558efed6dedf4f3c347a1853442eca1"
+  },
+  "expected": {
+    "clean": [
+      0,
+      0
+    ],
+    "og-only": [
+      1,
+      1
+    ],
+    "migration-before": [
+      1,
+      1
+    ],
+    "migration-after": [
+      0,
+      0
+    ],
+    "bilingual": [
+      0,
+      [
+        "en",
+        "tr"
+      ]
+    ],
+    "interrupted": [
+      1,
+      [
+        "Persist a reservation"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "tool": "Graplica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 76.36
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-after",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 69.83
+    },
+    {
+      "tool": "Graplica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 74.25
+    },
+    {
+      "tool": "Graplica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 78.51
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 71.71
+    },
+    {
+      "tool": "Replica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 61.44
+    },
+    {
+      "tool": "Graplica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en",
+        "tr"
+      ],
+      "passed": true,
+      "ms": 83.05
+    },
+    {
+      "tool": "Graplica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 69.56
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-after",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 74.17
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-after",
+      "code": 1,
+      "observed": 2,
+      "passed": false,
+      "ms": 65.67
+    },
+    {
+      "tool": "Graplica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 69.31
+    },
+    {
+      "tool": "Replica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 66.03
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-after",
+      "code": 1,
+      "observed": 2,
+      "passed": false,
+      "ms": 70.21
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 3,
+      "passed": false,
+      "ms": 105.53
+    },
+    {
+      "tool": "Replica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 79.84
+    },
+    {
+      "tool": "Replica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 73.18
+    },
+    {
+      "tool": "Graplica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 77.89
+    },
+    {
+      "tool": "Replica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 63.05
+    },
+    {
+      "tool": "Replica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 68.49
+    },
+    {
+      "tool": "Replica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en"
+      ],
+      "passed": false,
+      "ms": 87.12
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-after",
+      "code": 1,
+      "observed": 2,
+      "passed": false,
+      "ms": 62.97
+    },
+    {
+      "tool": "Replica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 66.56
+    },
+    {
+      "tool": "Replica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en"
+      ],
+      "passed": false,
+      "ms": 84.24
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-after",
+      "code": 1,
+      "observed": 2,
+      "passed": false,
+      "ms": 66.5
+    },
+    {
+      "tool": "Replica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 61.52
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 71.53
+    },
+    {
+      "tool": "Graplica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 73.93
+    },
+    {
+      "tool": "Replica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 65.82
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 3,
+      "passed": false,
+      "ms": 60.56
+    },
+    {
+      "tool": "Replica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 64.9
+    },
+    {
+      "tool": "Replica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 64.94
+    },
+    {
+      "tool": "Graplica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en",
+        "tr"
+      ],
+      "passed": true,
+      "ms": 82.3
+    },
+    {
+      "tool": "Graplica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 70.96
+    },
+    {
+      "tool": "Graplica",
+      "case": "clean",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 68.54
+    },
+    {
+      "tool": "Graplica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en",
+        "tr"
+      ],
+      "passed": true,
+      "ms": 96.75
+    },
+    {
+      "tool": "Replica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en"
+      ],
+      "passed": false,
+      "ms": 95.57
+    },
+    {
+      "tool": "Replica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 80.03
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-after",
+      "code": 1,
+      "observed": 2,
+      "passed": false,
+      "ms": 70.94
+    },
+    {
+      "tool": "Graplica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 88.51
+    },
+    {
+      "tool": "Graplica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 82.08
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 80.02
+    },
+    {
+      "tool": "Graplica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en",
+        "tr"
+      ],
+      "passed": true,
+      "ms": 86.08
+    },
+    {
+      "tool": "Graplica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en",
+        "tr"
+      ],
+      "passed": true,
+      "ms": 79.96
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-after",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 75.16
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 3,
+      "passed": false,
+      "ms": 54.49
+    },
+    {
+      "tool": "Graplica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 57.93
+    },
+    {
+      "tool": "Graplica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 61.78
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 3,
+      "passed": false,
+      "ms": 68.14
+    },
+    {
+      "tool": "Replica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 3,
+      "passed": false,
+      "ms": 65.83
+    },
+    {
+      "tool": "Replica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 67.85
+    },
+    {
+      "tool": "Graplica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 80.15
+    },
+    {
+      "tool": "Replica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 66.98
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 74.87
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-after",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 71.32
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-before",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 72.51
+    },
+    {
+      "tool": "Graplica",
+      "case": "migration-after",
+      "code": 0,
+      "observed": 0,
+      "passed": true,
+      "ms": 72.51
+    },
+    {
+      "tool": "Graplica",
+      "case": "interrupted",
+      "code": 1,
+      "observed": [
+        "Persist a reservation"
+      ],
+      "passed": true,
+      "ms": 78.98
+    },
+    {
+      "tool": "Replica",
+      "case": "og-only",
+      "code": 1,
+      "observed": 1,
+      "passed": true,
+      "ms": 75.63
+    },
+    {
+      "tool": "Replica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en"
+      ],
+      "passed": false,
+      "ms": 94.46
+    },
+    {
+      "tool": "Replica",
+      "case": "bilingual",
+      "code": 0,
+      "observed": [
+        "en"
+      ],
+      "passed": false,
+      "ms": 92.73
+    }
+  ]
+}
