@@ -2,6 +2,10 @@
 
 Thank you for contributing to Graplica. Every contribution must preserve our clean-room policy, zero external Python dependencies (Python 3.10+ standard library only), and strict Antigravity compatibility.
 
+## Commit messages
+
+Give each commit a specific subject and a body that explains the problem, what changed for users or maintainers, and how you verified it. Include relevant outcomes and remaining limitations so readers can follow the work from the Git history. For documentation changes, identify the guidance or evidence you checked.
+
 ## Local Verification
 
 Before opening a pull request, run all checks from the repository root:
