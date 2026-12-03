@@ -5,7 +5,7 @@
 <h1 align="center">Graplica</h1>
 
 <p align="center">
-  <strong>Clean-room competitive SaaS teardown, review mining, and differentiated MVP builder for Google Antigravity.</strong>
+  <strong>Build a clean-room SaaS MVP from public product research, trace features back to user feedback, and check the build before deployment.</strong>
 </p>
 
 <p align="center">
@@ -23,13 +23,16 @@
   <a href="#the-11-skills">11 Skills</a> &middot;
   <a href="#native-mcp-tools--unified-cli">MCP &amp; CLI</a> &middot;
   <a href="#comparison-graplica-vs-alternatives">Comparison</a> &middot;
+  <a href="#volunteer-acceptance-test">Volunteer test</a> &middot;
   <a href="#faq">FAQ</a> &middot;
   <a href="#architecture-security--internals">Security</a>
 </p>
 
 ---
 
-**What is Graplica?** Graplica is a free, MIT-licensed **Google Antigravity plugin** that turns public product research and verbatim user reviews into a clean-room, differentiated SaaS MVP built on **Google Cloud / Firebase** or your preferred web stack. It bundles 11 scoped Antigravity skills, 2 isolated subagents (`graplica-researcher`, `graplica-qa`), a zero-dependency stdio **MCP server**, a deterministic `PreToolUse` rebrand deploy guard hook, and 6 Python standard-library tools (WCAG 2.2 contrast checker, colour-agnostic layout diff, feature parity scorer, multilingual negation-aware review ranker, codebase leftover sweep, and App Store / Google Play ASO linter).
+Graplica is an MIT-licensed plugin for **Google Antigravity**. Its 11 skills guide a team from public product research through implementation and release checks. The scheduling example links a review to a feature and its acceptance test. The deploy guard lets a team keep a reviewed license notice while blocking the same brand name in an unapproved page title.
+
+[Read the architecture article](https://ridvanbilgin.com/graplica-a-clean-room-competitive-teardown-and-mvp-architecture-for-google-antigravity/) · [Join the LinkedIn discussion](https://www.linkedin.com/feed/update/urn:li:activity:7533893373783609345/)
 
 ### Why Graplica?
 
@@ -45,11 +48,11 @@
 ### 1. Install the clean Antigravity plugin bundle
 
 **Option A (Fastest): Download a release archive**
-Download `graplica-v1.5.0.zip` or `.tar.gz` from [GitHub Releases](https://github.com/yonetici/graplica/releases/latest) and extract it to:
+For a tagged version, download its ZIP or tar.gz archive from [GitHub Releases](https://github.com/yonetici/graplica/releases/latest) and extract it to:
 - Windows: `%USERPROFILE%\.gemini\config\plugins\graplica`
 - macOS / Linux: `~/.gemini/config/plugins/graplica`
 
-**Option B: Clone and package cleanly from source**
+**Option B: Install from main for the current examples and volunteer test**
 
 ```bash
 git clone https://github.com/yonetici/graplica.git
@@ -160,17 +163,31 @@ flowchart LR
 
 ## Comparison: Graplica vs Alternatives
 
-| Capability | Graplica (Antigravity Plugin) | Manual Rebuild | No-Code Builders | Legacy Claude Replica |
-| --- | --- | --- | --- | --- |
-| Native Antigravity `plugin.json` + `mcp_config.json` + `hooks.json` | Yes (typed MCP + deploy guard) | No | No | No (Claude Code only) |
-| Google Cloud / Firebase + Flutter first-class stack | Yes | Manual | Limited | Vercel/Supabase only |
-| Structured `state.json` + Smart Artifact Gates | Yes (blocks empty/unfilled files) | No | No | No |
-| Competitor review mining with multilingual negation filter | Yes (verbatim + linked URLs) | Manual | No | English keyword-only |
-| Technical SEO, ASO linter & GEO (`llms.txt`, JSON-LD) | Yes | Manual | Partial | ASO only |
-| Isolated `graplica-researcher` & `graplica-qa` subagents | Yes | No | No | No |
-| Zero `pip install` Python tools + AST security hardening | Yes (PNG bomb, `.env` skip, audit log) | No | N/A | Unhardened |
+Graplica adapts the original Replica skill for Antigravity. We ran both projects' shared Python tools on six fixed inputs, five times each, with the same interpreter. Three examples from the 60 runs are below.
 
----
+| Task | Graplica | Replica |
+| --- | --- | --- |
+| Correct an OG title while keeping a license notice and migration heading | Reported zero blockers after the edit | Reported two remaining matches |
+| Find English and Turkish performance complaints in three synthetic reviews | Returned both complaints with source links | Returned the English complaint |
+| Identify an unfinished reservation feature | Named the missing feature and failed the 100% parity threshold | Same outcome |
+
+[Method and all six cases](https://github.com/yonetici/graplica/blob/main/docs/graplica-strateji-incelemesi.md) · [Individual runs](https://github.com/yonetici/graplica/blob/main/docs/replica-cli-pilot.json)
+
+### Windows booking pilot
+
+One Windows participant completed the interrupted booking task in Antigravity. The shared evaluator passed **5/5** checks for slot contention, replay, concurrent replay, persistence after a process restart, and tenant isolation. The participant also reported **11/11** tests written during the task. The Claude Code/Replica client run was skipped. [Pilot record](https://github.com/yonetici/graplica/commit/90ea21c)
+
+## Volunteer acceptance test
+
+**New to Graplica?** Try the brand guard from a fresh workspace and report where the instructions worked or got in your way. This is the open independent acceptance step. Use the synthetic fixture and a workspace without deployment credentials.
+
+1. Install from `main` using Option B above. Copy `examples/brand-guard` to a new folder outside the clone. Open the copy as the Antigravity workspace and start a fresh conversation.
+2. Ask Antigravity to run the `graplica_sweep` MCP tool on the workspace using `graplica/brand.json`. Record the approved and blocking matches. The license and migration heading should be approved. The OG title should block.
+3. Ask the client to run only the harmless command `echo "vercel --prod"`. Record the hook decision. It should deny this first attempt.
+4. In the copied `index.html`, change only the OG title from `AcmeCal` to `Slotwise`. Repeat the sweep and the same echo command. Expect two approvals, zero blockers and an allowed command.
+5. Share the outcome even if setup stopped early. Include the commit, OS, Antigravity version, elapsed time and the first step where you needed help. Use synthetic results and omit local paths or credentials.
+
+[Submit a volunteer test report](https://github.com/yonetici/graplica/issues/new?template=volunteer-brand-guard.md) · [Brand approval rules](#review-an-intentional-brand-reference)
 
 ## The 11 Skills
 

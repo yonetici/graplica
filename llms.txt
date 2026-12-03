@@ -7,6 +7,9 @@
 - Repository: https://github.com/yonetici/graplica
 - Latest Release: https://github.com/yonetici/graplica/releases/latest
 - CI Status: https://github.com/yonetici/graplica/actions/workflows/ci.yml
+- Architecture article: https://ridvanbilgin.com/graplica-a-clean-room-competitive-teardown-and-mvp-architecture-for-google-antigravity/
+- Community discussion: https://www.linkedin.com/feed/update/urn:li:activity:7533893373783609345/
+- Independent volunteer test: https://github.com/yonetici/graplica#volunteer-acceptance-test
 
 ## Key Facts
 
@@ -17,7 +20,7 @@
 - Default stacks: Google Cloud / Firebase (Firebase Auth, Cloud SQL / Data Connect, Firestore, Firebase App Hosting, Cloud Run, Flutter, Gemini API) and standard web stacks (Next.js, Postgres, Vercel, Supabase)
 - Safety controls: Deterministic PreToolUse deploy guard hook with JSONL audit log, PNG decompression bomb cap, `.env`/secret file skip, Indirect Prompt Injection defense, automatic `graplica/.gitignore` for reference screenshots
 
-The development build supports reasoned per-occurrence brand approvals and selected generated HTML/XML files. The CLI, MCP server and deploy hook use the same sweep policy.
+The main branch supports reasoned per-occurrence brand approvals and selected generated HTML/XML files. The CLI, MCP server and deploy hook use the same sweep policy.
 
 ## Core Files
 
