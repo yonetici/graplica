@@ -48,14 +48,14 @@ Graplica is an MIT-licensed plugin for **Google Antigravity**. Its 11 skills gui
 ### 1. Install the clean Antigravity plugin bundle
 
 **Option A (Fastest): Download a release archive**
-For a tagged version, download its ZIP or tar.gz archive from [GitHub Releases](https://github.com/yonetici/graplica/releases/latest) and extract it to:
+Download the ZIP or tar.gz from [Graplica v1.6.0](https://github.com/yonetici/graplica/releases/tag/v1.6.0). Extract its top-level `graplica` folder so that `plugin.json` sits directly inside the plugin directory:
 - Windows: `%USERPROFILE%\.gemini\config\plugins\graplica`
 - macOS / Linux: `~/.gemini/config/plugins/graplica`
 
-**Option B: Install from main for the current examples and volunteer test**
+**Option B: Install from the v1.6.0 source tag**
 
 ```bash
-git clone https://github.com/yonetici/graplica.git
+git clone --branch v1.6.0 https://github.com/yonetici/graplica.git
 cd graplica
 ```
 
@@ -181,7 +181,7 @@ One Windows participant completed the interrupted booking task in Antigravity. T
 
 **New to Graplica?** Try the brand guard from a fresh workspace and report where the instructions worked or got in your way. This is the open independent acceptance step. Use the synthetic fixture and a workspace without deployment credentials.
 
-1. Install from `main` using Option B above. Copy `examples/brand-guard` to a new folder outside the clone. Open the copy as the Antigravity workspace and start a fresh conversation.
+1. Use the v1.6.0 release bundle or the tagged checkout from Option B. Copy `examples/brand-guard` to a new folder outside the installation. Open the copy as the Antigravity workspace and start a fresh conversation.
 2. Ask Antigravity to run the `graplica_sweep` MCP tool on the workspace using `graplica/brand.json`. Record the approved and blocking matches. The license and migration heading should be approved. The OG title should block.
 3. Ask the client to run only the harmless command `echo "vercel --prod"`. Record the hook decision. It should deny this first attempt.
 4. In the copied `index.html`, change only the OG title from `AcmeCal` to `Slotwise`. Repeat the sweep and the same echo command. Expect two approvals, zero blockers and an allowed command.
@@ -337,7 +337,7 @@ Initialize state with `--mode fast-track` (`graplica-recon -> graplica-entrepren
 ### Repository Layout
 
 ```text
-plugin.json                             Antigravity plugin manifest (v1.5.0)
+plugin.json                             Antigravity plugin manifest (v1.6.0)
 mcp_config.json                         Zero-dependency stdio MCP server config
 hooks.json                              Cross-platform PreToolUse deploy guard
 hooks/pre_deploy_guard.py               Deterministic rebrand sweep gate (15s budget + audit log)

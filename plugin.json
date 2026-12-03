@@ -2,7 +2,7 @@
   "name": "graplica",
   "displayName": "Graplica",
   "description": "Build a clean-room SaaS MVP from public research in Google Antigravity. Trace reviews to tested features and check brand references before deployment with CLI and MCP tools.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "logo": "assets/logo.svg",
   "homepage": "https://ridvanbilgin.com/graplica-a-clean-room-competitive-teardown-and-mvp-architecture-for-google-antigravity/",
   "repository": "https://github.com/yonetici/graplica",

@@ -6,7 +6,7 @@ title: "Volunteer brand guard test"
 
 **Environment**
 
-Graplica commit, OS, Antigravity version, and whether this was your first setup:
+Graplica tag (v1.6.0 for this exercise) or exact commit, OS, Antigravity version, and whether this was your first setup:
 
 **Observed results**
 

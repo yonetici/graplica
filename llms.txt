@@ -9,7 +9,7 @@
 - CI Status: https://github.com/yonetici/graplica/actions/workflows/ci.yml
 - Architecture article: https://ridvanbilgin.com/graplica-a-clean-room-competitive-teardown-and-mvp-architecture-for-google-antigravity/
 - Community discussion: https://www.linkedin.com/feed/update/urn:li:activity:7533893373783609345/
-- Independent volunteer test: https://github.com/yonetici/graplica#volunteer-acceptance-test
+- Independent volunteer test: https://github.com/yonetici/graplica/tree/v1.6.0#volunteer-acceptance-test
 
 ## Key Facts
 
@@ -20,12 +20,12 @@
 - Default stacks: Google Cloud / Firebase (Firebase Auth, Cloud SQL / Data Connect, Firestore, Firebase App Hosting, Cloud Run, Flutter, Gemini API) and standard web stacks (Next.js, Postgres, Vercel, Supabase)
 - Safety controls: Deterministic PreToolUse deploy guard hook with JSONL audit log, PNG decompression bomb cap, `.env`/secret file skip, Indirect Prompt Injection defense, automatic `graplica/.gitignore` for reference screenshots
 
-The main branch supports reasoned per-occurrence brand approvals and selected generated HTML/XML files. The CLI, MCP server and deploy hook use the same sweep policy.
+Release v1.6.0 supports reasoned per-occurrence brand approvals and selected generated HTML/XML files. The CLI, MCP server and deploy hook use the same sweep policy.
 
 ## Core Files
 
 - `README.md`: Overview, 60-second Quickstart, 10-second Showcase, Comparison Table, MCP Tools, FAQ, Troubleshooting
-- `plugin.json`: Antigravity plugin manifest (v1.5.0)
+- `plugin.json`: Antigravity plugin manifest (v1.6.0)
 - `mcp_config.json`: Zero-dependency stdio MCP server config
 - `hooks.json`: Cross-platform PreToolUse rebrand deploy guard
 - `examples/brand-guard/`: Migration heading and license approvals with a blocking OG title

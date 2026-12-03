@@ -2,7 +2,12 @@
 
 All notable changes to the **Graplica** Antigravity plugin are documented in this file.
 
-## Unreleased
+## [1.6.0] - 2026-12-03
+
+This release connects review evidence to tested features and brings scoped brand approvals to the deployment workflow. Both release archives include the scheduling and brand guard examples.
+
+- Exercise the booking contract against SQLite and the local Firestore emulator. A participant using Antigravity on Windows passed all five predefined booking checks.
+- Invite independent developers to run the brand guard exercise against the v1.6.0 tag and report their results in the volunteer issue template.
 
 - Count every blocking brand match in the deploy hook while retaining only the first three examples. CLI and MCP sweeps still return the full findings list.
 
